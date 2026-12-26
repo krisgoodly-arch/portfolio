@@ -110,7 +110,36 @@
         </div>
         <div class="q">Generate a short client-friendly summary for email.</div>
         <div class="a" style="padding:12px 16px;">Draft ready: <i>"Our Enterprise plan guarantees 99.95% uptime with 15-min critical incident response and automatic SLA service credits…"</i></div>
-        <div class="input-bar"><span>Ask anything across your internal docs, PDFs, and API specs…</span><span class="send">Ask AI ↵</span></div>
+        <div class="input-bar" style="gap:10px;">
+  <input id="ragInput" type="text" placeholder="Ask anything across your internal docs, PDFs, and API specs…" style="flex:1;background:transparent;border:none;outline:none;color:#f8fafc;font-size:12.5px;" />
+  <button id="ragAskBtn" class="send" style="border:none;cursor:pointer;">Ask AI ↵</button>
+</div>
+<script>
+(function(){
+  const inp = document.getElementById("ragInput");
+  const btn = document.getElementById("ragAskBtn");
+  const wrap = inp && inp.closest(".chat-wrap");
+  if (!inp || !btn || !wrap) return;
+  async function ask(){
+    const q = inp.value.trim(); if (!q) return;
+    inp.value = "";
+    const u = document.createElement("div"); u.className = "q"; u.textContent = q;
+    const a = document.createElement("div"); a.className = "a"; a.textContent = "Searching indexed knowledge base…";
+    const bar = inp.closest(".input-bar");
+    wrap.insertBefore(u, bar); wrap.insertBefore(a, bar);
+    try {
+      const r = await fetch("/v1/query", { method: "POST", headers: {"Content-Type":"application/json"}, body: JSON.stringify({ question: q, top_k: 2 }) });
+      if (!r.ok) throw new Error("offline");
+      const d = await r.json();
+      a.innerHTML = d.answer + (d.cached ? ' <span class="cite">CACHED</span>' : ' <span class="cite">LIVE API</span>');
+    } catch {
+      a.innerHTML = 'Demo mode (static preview). Run <code>uvicorn main:app</code> in <code>backend/rag-service</code> for live <code>POST /v1/query</code> RAG search with citations.';
+    }
+  }
+  btn.onclick = ask;
+  inp.onkeydown = e => { if (e.key === "Enter") ask(); };
+})();
+</script>
       </div>
 
       <!-- Right: RAG Telemetry -->
