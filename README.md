@@ -44,3 +44,17 @@ Interactive showcase of **16 digital products & UI concepts** across **Web Devel
 | **NordicMart Android** | Express grocery delivery app with live courier tracking (Flutter) | ![NordicMart](assets/12_nordicmart_android.png) |
 | **ParseFlow Pro** | Async Playwright price monitor & scraper with proxy pool & XLSX/JSON export | ![ParseFlow](assets/13_parseflow_desktop.png) |
 | **BotForge AI** | Multi-bot Telegram & Mini Apps studio with inline keyboards & CRM sync | ![BotForge](assets/14_botforge_telegram.png) |
+
+
+---
+
+## Runnable Full-Stack, Backend, Mobile & CLI Apps
+
+| Module | Stack | Run Command |
+|---|---|---|
+| [`backend/rag-service/`](backend/rag-service/) | FastAPI + PostgreSQL (`pgvector`) + Redis + Docker + wired `RAGDocs AI` UI | `docker compose up --build` (or `uvicorn main:app --reload`) |
+| [`backend/django-crm/`](backend/django-crm/) | Django 5 + DRF + SQLite/PostgreSQL | `python manage.py makemigrations crm_app && python manage.py migrate && python manage.py runserver` |
+| [`android/FinPulse/`](android/FinPulse/) | Native Kotlin + Jetpack Compose + Material 3 ([`FinPulse.apk`](https://github.com/krisgoodly-arch/portfolio/releases/download/v1.0.0/FinPulse.apk)) | Open in Android Studio or `./gradlew assembleRelease` |
+| [`android/NordicMart/`](android/NordicMart/) | Native Kotlin + Jetpack Compose + Material 3 ([`NordicMart.apk`](https://github.com/krisgoodly-arch/portfolio/releases/download/v1.0.0/NordicMart.apk)) | Open in Android Studio or `./gradlew assembleRelease` |
+| [`mobile/flutter_pulse/`](mobile/flutter_pulse/) | Flutter (Dart, Material 3) | `flutter create . && flutter run` |
+| [`desktop/csharp-cli/`](desktop/csharp-cli/) | C# (.NET 8) CSV → JSON analytics CLI | `dotnet run -- sales.csv report.json` |
