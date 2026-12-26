@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Stanislav Myshkin — Full-Stack, AI/LLM, Dashboards, Android & API Portfolio</title>
+<meta name="description" content="Portfolio showcase: Websites, SaaS Dashboards, AI/RAG Knowledge Bases, REST APIs, Android Apps, Telegram Bots & Python Automation." />
+<style>
+  :root {
+    --bg: #070b14;
+    --surface: #101727;
+    --surface-2: #162036;
+    --border: rgba(148, 163, 184, 0.16);
+    --text: #f8fafc;
+    --muted: #94a3b8;
+    --accent: #10b981;
+    --accent-2: #6366f1;
+    --cyan: #22d3ee;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background: radial-gradient(circle at 18% 0%, #132245 0%, var(--bg) 42%, #05080f 100%);
+    color: var(--text);
+    line-height: 1.5;
+    min-height: 100vh;
+  }
+  .container { max-width: 1240px; margin: 0 auto; padding: 0 24px; }
+  header { padding: 64px 0 36px; text-align: center; }
+  .pill {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 6px 14px; border-radius: 999px;
+    background: rgba(16, 185, 129, 0.14); border: 1px solid rgba(16, 185, 129, 0.38);
+    color: #6ee7b7; font-size: 13px; font-weight: 700; letter-spacing: 0.04em;
+    margin-bottom: 18px;
+  }
+  h1 {
+    font-size: clamp(32px, 5vw, 52px); font-weight: 900; letter-spacing: -0.03em; line-height: 1.08;
+    background: linear-gradient(90deg, #ffffff 0%, #c7d2fe 52%, #6ee7b7 100%);
+    -webkit-background-clip: text; color: transparent;
+  }
+  .subtitle { max-width: 720px; margin: 16px auto 0; font-size: 17px; color: var(--muted); }
+  .stack-row {
+    display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 24px;
+  }
+  .tag {
+    padding: 5px 12px; border-radius: 8px; font-size: 12.5px; font-weight: 600;
+    background: var(--surface); border: 1px solid var(--border); color: #cbd5e1;
+  }
+  .filters {
+    display: flex; flex-wrap: wrap; justify-content: center; gap: 10px;
+    margin: 26px 0 34px;
+  }
+  .fbtn {
+    padding: 9px 18px; border-radius: 999px; font-size: 13.5px; font-weight: 700;
+    background: var(--surface); border: 1px solid var(--border); color: #cbd5e1;
+    cursor: pointer; transition: all 0.2s ease;
+  }
+  .fbtn:hover { border-color: rgba(99,102,241,0.55); color: #fff; }
+  .fbtn.active {
+    background: linear-gradient(135deg, var(--accent), #0284c7);
+    border-color: transparent; color: #041e18;
+  }
+  .grid {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+    gap: 22px; padding-bottom: 64px;
+  }
+  .card {
+    background: var(--surface); border: 1px solid var(--border); border-radius: 16px;
+    overflow: hidden; display: flex; flex-direction: column;
+    transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+    cursor: pointer;
+  }
+  .card:hover {
+    transform: translateY(-4px);
+    border-color: rgba(16, 185, 129, 0.48);
+    box-shadow: 0 22px 44px -18px rgba(0, 0, 0, 0.65);
+  }
+  .thumb { aspect-ratio: 16 / 9; overflow: hidden; background: #0b1120; }
+  .thumb img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.3s ease; }
+  .card:hover .thumb img { transform: scale(1.03); }
+  .cbody { padding: 18px; display: flex; flex-direction: column; gap: 10px; flex: 1; }
+  .cat {
+    font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.08em;
+    color: var(--cyan);
+  }
+  .ctitle { font-size: 17.5px; font-weight: 800; color: #fff; line-height: 1.25; }
+  .cdesc { font-size: 13.5px; color: var(--muted); flex: 1; }
+  .ctags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px; }
+  .ctag {
+    font-size: 11px; font-weight: 600; padding: 3px 8px; border-radius: 6px;
+    background: var(--surface-2); color: #cbd5e1; border: 1px solid rgba(255,255,255,0.06);
+  }
+  .modal {
+    position: fixed; inset: 0; background: rgba(4, 7, 15, 0.88);
+    backdrop-filter: blur(8px); display: none; align-items: center; justify-content: center;
+    padding: 24px; z-index: 100;
+  }
+  .modal.open { display: flex; }
+  .modal-inner {
+    max-width: 1100px; width: 100%; background: var(--surface);
+    border: 1px solid var(--border); border-radius: 18px; overflow: hidden;
+  }
+  .modal-inner img { width: 100%; display: block; max-height: 76vh; object-fit: contain; background: #070b14; }
+  .modal-foot {
+    padding: 16px 22px; display: flex; justify-content: space-between; align-items: center; gap: 14px;
+  }
+  .close-btn {
+    padding: 8px 16px; border-radius: 10px; background: var(--surface-2);
+    border: 1px solid var(--border); color: #fff; font-weight: 700; cursor: pointer;
+  }
+  footer {
+    border-top: 1px solid var(--border); padding: 28px 0 40px; text-align: center;
+    color: var(--muted); font-size: 13.5px;
+  }
+  .hidden { display: none !important; }
+</style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="pill">● Open for Remote &amp; Project-Based Work</div>
+      <h1>Stanislav Myshkin</h1>
+      <p class="subtitle">Full-Stack Developer specializing in <strong>React / Next.js</strong>, <strong>Python / FastAPI</strong>, <strong>AI / LLM &amp; RAG systems</strong>, <strong>Analytics Dashboards</strong>, <strong>Android (Kotlin / Flutter)</strong>, and <strong>REST API / Automation</strong>.</p>
+      <div class="stack-row">
+        <span class="tag">TypeScript</span><span class="tag">React</span><span class="tag">Next.js</span>
+        <span class="tag">Python</span><span class="tag">FastAPI</span><span class="tag">Node.js</span>
+        <span class="tag">PostgreSQL</span><span class="tag">pgvector</span><span class="tag">Docker</span>
+        <span class="tag">RAG / LLM</span><span class="tag">Kotlin</span><span class="tag">Flutter</span>
+      </div>
+    </header>
+
+    <div class="filters">
+      <button class="fbtn active" data-filter="all">All (16)</button>
+      <button class="fbtn" data-filter="web">Websites &amp; SaaS (6)</button>
+      <button class="fbtn" data-filter="dashboard">Dashboards (3)</button>
+      <button class="fbtn" data-filter="ai">AI / RAG &amp; APIs (3)</button>
+      <button class="fbtn" data-filter="android">Android (2)</button>
+      <button class="fbtn" data-filter="auto">Automation &amp; Bots (2)</button>
+    </div>
+
+    <div class="grid" id="grid"></div>
+
+    <footer>
+      16 showcased projects &amp; UI concepts · Built with clean architecture &amp; production-ready engineering standards.
+    </footer>
+  </div>
+
+  <div class="modal" id="modal">
+    <div class="modal-inner">
+      <img id="mImg" src="" alt="" />
+      <div class="modal-foot">
+        <div>
+          <div id="mTitle" style="font-weight:800;font-size:17px;"></div>
+          <div id="mDesc" style="color:#94a3b8;font-size:13px;margin-top:2px;"></div>
+        </div>
+        <button class="close-btn" id="mClose">Close</button>
+      </div>
+    </div>
+  </div>
+
+<script>
+const projects = [
+  { img: "assets/01_medcontrol.jpg", cat: "dashboard", label: "Dashboard · Healthcare", title: "MedControl — Equipment Monitoring Dashboard", desc: "Real-time hospital equipment tracking, KPI cards, utilization charts, maintenance scheduling, and critical status alerts.", tags: ["React", "TypeScript", "REST API", "PostgreSQL"] },
+  { img: "assets/02_meridian.jpg", cat: "web", label: "Landing Page · EdTech", title: "Meridian Trading Academy", desc: "High-converting educational landing page focused on market structure, risk management, discipline, and onboarding forms.", tags: ["HTML5", "CSS3", "JavaScript", "Responsive UI"] },
+  { img: "assets/03_nexaflow.jpg", cat: "dashboard", label: "Dashboard · B2B SaaS", title: "NexaFlow — Revenue Analytics Platform", desc: "Dark-mode SaaS metrics dashboard tracking MRR, active users, net churn, conversion funnels, and subscription billing.", tags: ["React", "TypeScript", "PostgreSQL", "Charts"] },
+  { img: "assets/04_veloce.jpg", cat: "web", label: "Website · Automotive", title: "Veloce — Luxury Car Rental Platform", desc: "Editorial obsidian-and-gold booking website featuring fleet showcase, location selector, and frosted glass reservation bar.", tags: ["Next.js", "TypeScript", "UI/UX", "SSR"] },
+  { img: "assets/05_aether.jpg", cat: "web", label: "Portfolio · Architecture", title: "Aether Studio — Architectural Portfolio", desc: "Minimalist Swiss-grid website with sunlit interior showcases, editorial typography, and indexed project navigation.", tags: ["HTML5", "CSS3", "JavaScript", "Animations"] },
+  { img: "assets/06_kora.jpg", cat: "web", label: "E-Commerce · Retail", title: "Kora Roastery — Specialty Coffee Store", desc: "Modern online storefront with subscriptions, single-origin product cards, instant cart flow, and warm editorial palette.", tags: ["React", "Next.js", "Stripe", "E-Commerce"] },
+  { img: "assets/07_voltgrid.jpg", cat: "dashboard", label: "Web App · CleanTech", title: "VoltGrid — EV Charging Map & Network", desc: "Interactive city station map with live charger availability, power filters (150kW), pricing, and active session status.", tags: ["React", "Maps API", "WebSockets", "TypeScript"] },
+  { img: "assets/08_pulsefit.jpg", cat: "web", label: "Web App · Fitness", title: "PulseFit — Coaching & Wellness Platform", desc: "Dynamic fitness coaching landing page with daily goal widgets, streak tracking, training programs, and conversion CTAs.", tags: ["Next.js", "Tailwind", "TypeScript", "Responsive"] },
+  { img: "assets/09_novaestate.jpg", cat: "web", label: "Portal · Real Estate", title: "NovaEstate — Luxury Property Portal", desc: "Property discovery platform with location/type/price search filters, clean villa cards, and high-trust editorial layout.", tags: ["React", "PostgreSQL", "REST API", "Filters"] },
+  { img: "assets/10_chronos_ai.jpg", cat: "ai", label: "AI Platform · Workflows", title: "Chronos AI — Agentic Workflow Studio", desc: "Visual node-based automation interface chaining webhook triggers, LLM agents, conditional filters, and Slack notifications.", tags: ["Python", "FastAPI", "LLM API", "React"] },
+  { img: "assets/11_finpulse_android.png", cat: "android", label: "Android · FinTech", title: "FinPulse — Personal Banking Android App", desc: "Material 3 Android app showcase featuring balance overview, spending donut analytics, virtual cards, and instant transfers.", tags: ["Kotlin", "Jetpack Compose", "Material 3", "REST API"] },
+  { img: "assets/12_nordicmart_android.png", cat: "android", label: "Android · Delivery", title: "NordicMart — Express Delivery Android App", desc: "Cross-platform quick-commerce app with category feed, product details, cart checkout, and live courier map tracking.", tags: ["Flutter", "Android", "Maps", "Push Alerts"] },
+  { img: "assets/13_parseflow_desktop.png", cat: "auto", label: "Automation · Scraping", title: "ParseFlow Pro — Price Monitor & Scraper", desc: "Desktop/web scraping suite with async Playwright workers, proxy rotation pool, price delta alerts, and XLSX/JSON/SQL export.", tags: ["Python", "Playwright", "SQLite", "Proxies"] },
+  { img: "assets/14_botforge_telegram.png", cat: "auto", label: "Automation · Bots", title: "BotForge AI — Telegram Bots & Mini Apps", desc: "Multi-bot control studio with aiogram 3 webhook pipelines, inline keyboards, CRM sync, Stripe/YooKassa payments, and analytics.", tags: ["Python", "aiogram 3", "FastAPI", "Redis"] },
+  { img: "assets/15_ragdocs_ai.png", cat: "ai", label: "AI · RAG Knowledge Base", title: "RAGDocs AI — Enterprise Knowledge Search", desc: "Hybrid semantic search over PDF, Markdown, CSV, and Notion with inline source citations, streaming SSE, and cost telemetry.", tags: ["Python", "FastAPI", "pgvector", "Docker"] },
+  { img: "assets/16_paysync_api.png", cat: "ai", label: "Backend · API & Billing", title: "PaySync — SaaS REST API & Webhook Hub", desc: "Multi-tenant billing gateway with HMAC-verified Stripe webhooks, idempotency keys, retry queues, OpenAPI 3.1, and latency tracking.", tags: ["Node.js", "PostgreSQL", "Stripe", "Docker"] }
+];
+
+const grid = document.getElementById("grid");
+const modal = document.getElementById("modal");
+const mImg = document.getElementById("mImg");
+const mTitle = document.getElementById("mTitle");
+const mDesc = document.getElementById("mDesc");
+
+function render(filter = "all") {
+  grid.innerHTML = "";
+  projects
+    .filter(p => filter === "all" || p.cat === filter)
+    .forEach(p => {
+      const card = document.createElement("article");
+      card.className = "card";
+      card.innerHTML = `
+        <div class="thumb"><img src="${p.img}" alt="${p.title}" loading="lazy" /></div>
+        <div class="cbody">
+          <div class="cat">${p.label}</div>
+          <h3 class="ctitle">${p.title}</h3>
+          <p class="cdesc">${p.desc}</p>
+          <div class="ctags">${p.tags.map(t => `<span class="ctag">${t}</span>`).join("")}</div>
+        </div>
+      `;
+      card.onclick = () => {
+        mImg.src = p.img;
+        mTitle.textContent = p.title;
+        mDesc.textContent = p.desc;
+        modal.classList.add("open");
+      };
+      grid.appendChild(card);
+    });
+}
+
+document.querySelectorAll(".fbtn").forEach(btn => {
+  btn.onclick = () => {
+    document.querySelectorAll(".fbtn").forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+    render(btn.dataset.filter);
+  };
+});
+
+document.getElementById("mClose").onclick = () => modal.classList.remove("open");
+modal.onclick = e => { if (e.target === modal) modal.classList.remove("open"); };
+document.addEventListener("keydown", e => { if (e.key === "Escape") modal.classList.remove("open"); });
+
+render("all");
+</script>
+</body>
+</html>
