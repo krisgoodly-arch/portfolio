@@ -1,14 +1,26 @@
-"""RAGDocs AI — FastAPI + PostgreSQL (pgvector) + Redis reference service."""
+"""RAGDocs AI — Full-Stack FastAPI + PostgreSQL (pgvector) + Redis service.
+Serves the interactive UI directly at GET / and powers live RAG ingestion/querying."""
 from __future__ import annotations
 
 import hashlib
 import os
+from pathlib import Path
 from typing import List
 
 from fastapi import FastAPI, HTTPException
+from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import FileResponse
 from pydantic import BaseModel, Field
 
-app = FastAPI(title="RAGDocs AI Service", version="1.0.0")
+app = FastAPI(title="RAGDocs AI Full-Stack Service", version="1.1.0")
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["*"],
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
+
+UI_PATH = Path(__file__).resolve().parent.parent.parent / "demos_flat" / "ragdocs_ai.html"
 
 
 class IngestRequest(BaseModel):
@@ -34,8 +46,23 @@ class QueryResponse(BaseModel):
     citations: List[Citation]
 
 
-# Lightweight in-memory fallback when running outside Docker Compose.
-_store: List[dict] = []
+_store: List[dict] = [
+    {
+        "source": "Enterprise_SLA_2026.pdf",
+        "chunk_id": 14,
+        "text": "Enterprise plans guarantee 99.95% monthly uptime. If availability is 99.90%-99.94%, clients receive a 10% credit; below 99.90% receives a 25% credit plus a post-mortem within 48 hours.",
+    },
+    {
+        "source": "Security_Compliance.pdf",
+        "chunk_id": 27,
+        "text": "Severity-1 critical incidents have a maximum initial response time of 15 minutes 24/7 with SOC 2 aligned audit logging.",
+    },
+    {
+        "source": "API_Reference_v4.md",
+        "chunk_id": 5,
+        "text": "All webhook deliveries include HMAC-SHA256 signature headers and idempotency keys with exponential backoff retry queues.",
+    },
+]
 _cache: dict[str, QueryResponse] = {}
 
 
@@ -45,11 +72,18 @@ def _cache_key(question: str, top_k: int) -> str:
 
 
 def _score(query: str, text: str) -> float:
-    q_tokens = {t for t in query.lower().split() if len(t) > 2}
+    q_tokens = {t.strip("?,.;:!") for t in query.lower().split() if len(t) > 2}
     if not q_tokens:
         return 0.0
-    t_tokens = set(text.lower().split())
+    t_tokens = {t.strip("?,.;:!") for t in text.lower().split()}
     return round(len(q_tokens & t_tokens) / len(q_tokens), 3)
+
+
+@app.get("/")
+def serve_ui():
+    if UI_PATH.exists():
+        return FileResponse(UI_PATH)
+    return {"service": "RAGDocs AI", "docs": "/docs", "health": "/health"}
 
 
 @app.get("/health")
@@ -60,6 +94,12 @@ def health() -> dict:
         "database_configured": bool(os.getenv("DATABASE_URL")),
         "redis_configured": bool(os.getenv("REDIS_URL")),
     }
+
+
+@app.get("/v1/sources")
+def list_sources() -> dict:
+    sources = sorted({item["source"] for item in _store})
+    return {"sources": sources, "total_chunks": len(_store)}
 
 
 @app.post("/v1/ingest")
@@ -78,18 +118,17 @@ def ingest(payload: IngestRequest) -> dict:
 def query(payload: QueryRequest) -> QueryResponse:
     key = _cache_key(payload.question, payload.top_k)
     if key in _cache:
-        cached = _cache[key]
-        return cached.model_copy(update={"cached": True})
+        return _cache[key].model_copy(update={"cached": True})
 
     if not _store:
-        raise HTTPException(status_code=404, detail="No documents indexed yet. Call POST /v1/ingest first.")
+        raise HTTPException(status_code=404, detail="No documents indexed yet.")
 
     ranked = sorted(
         (
             Citation(
                 source=item["source"],
                 chunk_id=item["chunk_id"],
-                excerpt=item["text"][:240],
+                excerpt=item["text"][:260],
                 score=_score(payload.question, item["text"]),
             )
             for item in _store
@@ -98,10 +137,7 @@ def query(payload: QueryRequest) -> QueryResponse:
         reverse=True,
     )[: payload.top_k]
 
-    answer = (
-        f"Grounded answer for '{payload.question}' based on {len(ranked)} source chunk(s): "
-        + " ".join(f"[{i + 1}] {c.excerpt}" for i, c in enumerate(ranked))
-    )
+    answer = " ".join(f"[{i + 1}] {c.excerpt}" for i, c in enumerate(ranked))
     resp = QueryResponse(answer=answer, cached=False, citations=ranked)
     _cache[key] = resp
     return resp
