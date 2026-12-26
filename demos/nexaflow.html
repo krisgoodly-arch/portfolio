@@ -1,0 +1,204 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>NexaFlow — B2B SaaS Revenue Analytics</title>
+<style>
+  :root {
+    --bg: #0b1020; --panel: #11182c; --panel-2: #16203a; --border: rgba(148,163,184,0.14);
+    --text: #f8fafc; --muted: #94a3b8; --indigo: #6366f1; --emerald: #10b981; --cyan: #22d3ee; --rose: #f43f5e;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: "Inter", "Segoe UI", system-ui, sans-serif; background: radial-gradient(circle at 18% 0%, #1a214a 0%, var(--bg) 48%); color: var(--text); min-height: 100vh; display: flex; }
+  aside { width: 220px; background: #0d1324; border-right: 1px solid var(--border); padding: 20px 14px; display: flex; flex-direction: column; gap: 6px; position: sticky; top: 0; height: 100vh; }
+  .brand { font-size: 20px; font-weight: 800; display: flex; align-items: center; gap: 10px; padding: 4px 10px 18px; }
+  .brand-ic { width: 30px; height: 30px; border-radius: 9px; background: linear-gradient(135deg,#6366f1,#22d3ee); display: grid; place-items: center; font-weight: 900; }
+  .nav { padding: 10px 12px; border-radius: 10px; color: var(--muted); font-size: 13.5px; font-weight: 600; cursor: pointer; display: flex; align-items: center; gap: 10px; transition: .18s; border: none; background: transparent; text-align: left; width: 100%; }
+  .nav:hover { color: #fff; background: rgba(255,255,255,0.04); }
+  .nav.active { background: rgba(99,102,241,0.18); color: #c7d2fe; border: 1px solid rgba(99,102,241,0.34); }
+  .back { margin-top: auto; padding: 10px 12px; border-radius: 10px; color: var(--muted); text-decoration: none; font-size: 12.5px; border: 1px solid var(--border); text-align: center; }
+  .back:hover { color: #fff; border-color: var(--indigo); }
+  main { flex: 1; padding: 24px 28px; display: flex; flex-direction: column; gap: 20px; max-width: 1280px; }
+  header { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
+  h1 { font-size: 24px; font-weight: 800; letter-spacing: -0.02em; }
+  .controls { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+  select, .btn { background: var(--panel); border: 1px solid var(--border); color: var(--text); padding: 9px 14px; border-radius: 10px; font-size: 13px; font-weight: 600; cursor: pointer; }
+  .btn-primary { background: linear-gradient(135deg,#6366f1,#4f46e5); border: none; }
+  .btn-primary:hover { filter: brightness(1.1); }
+  .kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; }
+  .kpi { background: var(--panel); border: 1px solid var(--border); border-radius: 16px; padding: 18px; display: flex; justify-content: space-between; align-items: flex-start; }
+  .kpi .lbl { font-size: 12px; color: var(--muted); font-weight: 600; }
+  .kpi .val { font-size: 28px; font-weight: 800; margin: 6px 0 4px; letter-spacing: -0.02em; }
+  .pill { font-size: 11px; font-weight: 700; padding: 3px 9px; border-radius: 99px; display: inline-block; }
+  .up { background: rgba(16,185,129,0.16); color: #34d399; }
+  .dn { background: rgba(16,185,129,0.16); color: #34d399; }
+  .grid2 { display: grid; grid-template-columns: 1.65fr 1fr; gap: 18px; }
+  .card { background: var(--panel); border: 1px solid var(--border); border-radius: 16px; padding: 20px; }
+  .ch { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; font-size: 14.5px; font-weight: 700; }
+  .funnel-row { margin-bottom: 14px; }
+  .funnel-top { display: flex; justify-content: space-between; font-size: 13px; margin-bottom: 6px; }
+  .bar-bg { height: 12px; border-radius: 99px; background: #1e293b; overflow: hidden; }
+  .bar-fg { height: 100%; border-radius: 99px; transition: width .5s ease; }
+  .search { background: #0d1324; border: 1px solid var(--border); color: #fff; padding: 8px 12px; border-radius: 9px; font-size: 13px; width: 240px; }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  th { text-align: left; color: var(--muted); font-size: 11.5px; text-transform: uppercase; letter-spacing: 0.05em; padding: 11px 12px; border-bottom: 1px solid var(--border); }
+  td { padding: 13px 12px; border-bottom: 1px solid rgba(148,163,184,0.08); }
+  tr:hover td { background: rgba(255,255,255,0.02); }
+  .toast { position: fixed; bottom: 24px; right: 24px; background: #10b981; color: #052e16; padding: 12px 18px; border-radius: 12px; font-weight: 700; font-size: 13px; display: none; box-shadow: 0 18px 36px -12px rgba(0,0,0,0.5); }
+  .modal { position: fixed; inset: 0; background: rgba(4,7,15,0.75); display: none; place-items: center; padding: 20px; }
+  .modal.open { display: grid; }
+  .modal-box { background: var(--panel); border: 1px solid var(--border); border-radius: 18px; padding: 24px; width: 100%; max-width: 420px; display: flex; flex-direction: column; gap: 14px; }
+  .modal-box input, .modal-box select { width: 100%; background: #0d1324; border: 1px solid var(--border); color: #fff; padding: 10px 12px; border-radius: 10px; font-size: 13.5px; }
+  @media (max-width: 900px) { aside { display: none; } .grid2 { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+  <aside>
+    <div class="brand"><div class="brand-ic">N</div>NexaFlow</div>
+    <button class="nav active" data-tab="Overview">▦ &nbsp;Overview</button>
+    <button class="nav" data-tab="Analytics">📈 &nbsp;Analytics</button>
+    <button class="nav" data-tab="Customers">👥 &nbsp;Customers</button>
+    <button class="nav" data-tab="Billing">💳 &nbsp;Billing</button>
+    <button class="nav" data-tab="Settings">⚙ &nbsp;Settings</button>
+    <a class="back" href="../index.html">← Back to Portfolio</a>
+  </aside>
+  <main>
+    <header>
+      <div>
+        <h1 id="pageTitle">Revenue Overview</h1>
+        <div style="color:var(--muted);font-size:13px;margin-top:2px;">Real-time B2B SaaS telemetry · Demo data</div>
+      </div>
+      <div class="controls">
+        <select id="rangeSel">
+          <option value="30">Last 30 Days</option>
+          <option value="90">Last 90 Days</option>
+          <option value="365">Last 12 Months</option>
+        </select>
+        <button class="btn" id="exportBtn">↓ Export CSV</button>
+        <button class="btn btn-primary" id="addWidgetBtn">+ Add Transaction</button>
+      </div>
+    </header>
+
+    <section class="kpis">
+      <div class="kpi"><div><div class="lbl">MRR</div><div class="val" id="kMrr">$142,850</div><span class="pill up" id="kMrrD">+18.4%</span></div><svg width="70" height="36" viewBox="0 0 70 36"><path d="M2 30 Q20 22 36 16 T68 6" fill="none" stroke="#6366f1" stroke-width="2.5"/></svg></div>
+      <div class="kpi"><div><div class="lbl">Active Users</div><div class="val" id="kUsr">24,910</div><span class="pill up" id="kUsrD">+12.6%</span></div><svg width="70" height="36" viewBox="0 0 70 36"><path d="M2 32 L18 24 L34 26 L50 12 L68 5" fill="none" stroke="#10b981" stroke-width="2.5"/></svg></div>
+      <div class="kpi"><div><div class="lbl">Net Churn</div><div class="val" id="kChurn">1.2%</div><span class="pill dn" id="kChurnD">-0.4%</span></div><svg width="70" height="36" viewBox="0 0 70 36"><path d="M2 10 L20 14 L38 22 L68 28" fill="none" stroke="#22d3ee" stroke-width="2.5"/></svg></div>
+    </section>
+
+    <section class="grid2">
+      <div class="card">
+        <div class="ch"><span>Revenue Trend</span><span id="peakBadge" class="pill up">Peak: $142.8k</span></div>
+        <svg id="trendSvg" width="100%" height="210" viewBox="0 0 600 210"></svg>
+      </div>
+      <div class="card">
+        <div class="ch"><span>Conversion Funnel</span><span style="color:var(--muted);font-size:12px;">Cohort avg</span></div>
+        <div class="funnel-row"><div class="funnel-top"><span>Signups</span><b id="f1">64.2%</b></div><div class="bar-bg"><div class="bar-fg" id="fb1" style="width:64.2%;background:linear-gradient(90deg,#6366f1,#818cf8)"></div></div></div>
+        <div class="funnel-row"><div class="funnel-top"><span>Trials</span><b id="f2">34.2%</b></div><div class="bar-bg"><div class="bar-fg" id="fb2" style="width:34.2%;background:linear-gradient(90deg,#6366f1,#10b981)"></div></div></div>
+        <div class="funnel-row"><div class="funnel-top"><span>Paid</span><b id="f3">18.9%</b></div><div class="bar-bg"><div class="bar-fg" id="fb3" style="width:18.9%;background:#10b981"></div></div></div>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="ch">
+        <span>Recent Transactions</span>
+        <input class="search" id="txSearch" placeholder="Search customer or plan..." />
+      </div>
+      <table>
+        <thead><tr><th>Customer</th><th>Plan</th><th>Status</th><th style="text-align:right">Amount</th></tr></thead>
+        <tbody id="txBody"></tbody>
+      </table>
+    </section>
+  </main>
+
+  <div class="modal" id="txModal">
+    <div class="modal-box">
+      <h3>Add Transaction</h3>
+      <input id="mCust" placeholder="Customer name (e.g. Linear Inc.)" />
+      <select id="mPlan"><option>Enterprise Plan</option><option>Scale Plan</option><option>Growth Plan</option></select>
+      <input id="mAmt" type="number" placeholder="Amount USD (e.g. 3200)" />
+      <div style="display:flex;gap:10px;justify-content:flex-end;">
+        <button class="btn" id="mCancel">Cancel</button>
+        <button class="btn btn-primary" id="mSave">Add Record</button>
+      </div>
+    </div>
+  </div>
+  <div class="toast" id="toast"></div>
+
+<script>
+const dataByRange = {
+  30: { mrr:"$142,850", mrrD:"+18.4%", usr:"24,910", usrD:"+12.6%", ch:"1.2%", chD:"-0.4%", peak:"$142.8k", f:["64.2%","34.2%","18.9%"], s1:[145,112,130,86,102,44], s2:[122,138,94,116,74,98] },
+  90: { mrr:"$418,200", mrrD:"+24.1%", usr:"31,420", usrD:"+19.8%", ch:"0.9%", chD:"-0.7%", peak:"$418.2k", f:["68.5%","39.1%","22.4%"], s1:[165,134,118,92,66,30], s2:[148,128,112,96,80,58] },
+  365: { mrr:"$1,640,900", mrrD:"+41.2%", usr:"68,540", usrD:"+52.3%", ch:"0.8%", chD:"-1.1%", peak:"$1.64M", f:["71.0%","42.8%","25.6%"], s1:[178,150,122,94,58,20], s2:[160,136,120,98,70,42] }
+};
+const months = ["Jan","Feb","Mar","Apr","May","Jun"];
+let txs = [
+  { c:"Acme Corp", p:"Enterprise Plan", s:"Active", a:4200 },
+  { c:"Vertex Cloud", p:"Growth Plan", s:"Active", a:1850 },
+  { c:"Northstar IO", p:"Scale Plan", s:"Active", a:2600 },
+  { c:"Lumen Analytics", p:"Enterprise Plan", s:"Active", a:4900 },
+  { c:"Orbit Labs", p:"Growth Plan", s:"Active", a:1400 }
+];
+const toast = msg => { const t = document.getElementById("toast"); t.textContent = msg; t.style.display="block"; setTimeout(()=>t.style.display="none",2400); };
+
+function renderChart(s1, s2) {
+  const svg = document.getElementById("trendSvg");
+  const xs = [20, 132, 244, 356, 468, 580];
+  const p1 = xs.map((x,i)=>`${x},${s1[i]}`).join(" ");
+  const p2 = xs.map((x,i)=>`${x},${s2[i]}`).join(" ");
+  svg.innerHTML = `
+    <defs><linearGradient id="gi" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#6366f1" stop-opacity="0.35"/><stop offset="100%" stop-color="#6366f1" stop-opacity="0"/></linearGradient></defs>
+    ${[40,85,130,175].map(y=>`<line x1="20" y1="${y}" x2="580" y2="${y}" stroke="rgba(148,163,184,0.1)" stroke-dasharray="4 4"/>`).join("")}
+    <polygon points="20,185 ${p1} 580,185" fill="url(#gi)"/>
+    <polyline points="${p1}" fill="none" stroke="#6366f1" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <polyline points="${p2}" fill="none" stroke="#10b981" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="${xs[4]}" cy="${s1[4]}" r="6" fill="#6366f1" stroke="#fff" stroke-width="2"/>
+    ${months.map((m,i)=>`<text x="${xs[i]}" y="202" text-anchor="middle" fill="#94a3b8" font-size="12">${m}</text>`).join("")}
+  `;
+}
+
+function renderTx(q="") {
+  const body = document.getElementById("txBody");
+  body.innerHTML = txs
+    .filter(t => (t.c + " " + t.p).toLowerCase().includes(q.toLowerCase()))
+    .map(t => `<tr><td><b>${t.c}</b></td><td style="color:#cbd5e1">${t.p}</td><td><span class="pill up">${t.s}</span></td><td style="text-align:right;font-weight:700">$${t.a.toLocaleString()}</td></tr>`).join("");
+}
+
+function applyRange(v) {
+  const d = dataByRange[v];
+  kMrr.textContent = d.mrr; kMrrD.textContent = d.mrrD;
+  kUsr.textContent = d.usr; kUsrD.textContent = d.usrD;
+  kChurn.textContent = d.ch; kChurnD.textContent = d.chD;
+  peakBadge.textContent = "Peak: " + d.peak;
+  f1.textContent = d.f[0]; fb1.style.width = d.f[0];
+  f2.textContent = d.f[1]; fb2.style.width = d.f[1];
+  f3.textContent = d.f[2]; fb3.style.width = d.f[2];
+  renderChart(d.s1, d.s2);
+}
+
+rangeSel.onchange = e => applyRange(e.target.value);
+txSearch.oninput = e => renderTx(e.target.value);
+document.querySelectorAll(".nav").forEach(b => b.onclick = () => {
+  document.querySelectorAll(".nav").forEach(n=>n.classList.remove("active"));
+  b.classList.add("active");
+  pageTitle.textContent = b.dataset.tab === "Overview" ? "Revenue Overview" : b.dataset.tab;
+});
+exportBtn.onclick = () => {
+  const csv = "Customer,Plan,Status,Amount\n" + txs.map(t=>`${t.c},${t.p},${t.s},${t.a}`).join("\n");
+  const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([csv],{type:"text/csv"})); a.download = "nexaflow-transactions.csv"; a.click();
+  toast("CSV exported!");
+};
+addWidgetBtn.onclick = () => txModal.classList.add("open");
+mCancel.onclick = () => txModal.classList.remove("open");
+mSave.onclick = () => {
+  const c = mCust.value.trim(); const a = Number(mAmt.value);
+  if (!c || !a) return;
+  txs.unshift({ c, p: mPlan.value, s:"Active", a });
+  txModal.classList.remove("open"); mCust.value=""; mAmt.value="";
+  renderTx(txSearch.value); toast("Transaction added");
+};
+applyRange("30"); renderTx();
+</script>
+</body>
+</html>
+

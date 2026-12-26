@@ -1,0 +1,66 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>AETHER — Quiet Spatial Architecture</title>
+<style>
+  :root { --bg: #f5f2ec; --card: #ece7de; --ink: #1c1917; --muted: #6b645c; --line: #d6cfc3; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: "Inter", "Segoe UI", system-ui, sans-serif; background: var(--bg); color: var(--ink); min-height: 100vh; }
+  header { display: flex; justify-content: space-between; align-items: center; padding: 26px 6%; border-bottom: 1px solid var(--line); }
+  .logo { font-size: 18px; letter-spacing: 0.28em; font-weight: 700; }
+  nav { display: flex; gap: 32px; font-size: 13.5px; color: var(--muted); }
+  nav a { color: inherit; text-decoration: none; }
+  nav a:hover { color: var(--ink); }
+  .hero { display: grid; grid-template-columns: 1fr 1.15fr; gap: 48px; padding: 56px 6%; align-items: end; }
+  h1 { font-family: Georgia, "Times New Roman", serif; font-size: clamp(44px, 5.5vw, 76px); font-weight: 400; line-height: 1.02; letter-spacing: -0.02em; }
+  .hero p { color: var(--muted); margin-top: 22px; max-width: 420px; line-height: 1.65; font-size: 15.5px; }
+  .hero img { width: 100%; border-radius: 6px; display: block; border: 1px solid var(--line); }
+  .index { padding: 32px 6% 72px; border-top: 1px solid var(--line); }
+  .proj { display: grid; grid-template-columns: 80px 1.4fr 1fr 140px; align-items: center; padding: 24px 0; border-bottom: 1px solid var(--line); cursor: pointer; transition: padding-left .2s; }
+  .proj:hover { padding-left: 12px; }
+  .num { font-family: Georgia, serif; font-size: 18px; color: var(--muted); }
+  .ptitle { font-size: 22px; font-family: Georgia, serif; }
+  .pmeta { color: var(--muted); font-size: 13.5px; }
+  .detail { background: var(--card); border: 1px solid var(--line); padding: 24px; margin: 12px 0; border-radius: 6px; display: none; font-size: 14.5px; line-height: 1.65; color: #3d3833; }
+  .detail.open { display: block; }
+  .contact { background: var(--ink); color: var(--bg); padding: 56px 6%; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 20px; }
+  .btn { padding: 12px 24px; border: 1px solid var(--bg); color: var(--bg); background: transparent; cursor: pointer; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; font-size: 12px; }
+  .btn:hover { background: var(--bg); color: var(--ink); }
+  @media (max-width: 850px) { .hero { grid-template-columns: 1fr; } .proj { grid-template-columns: 50px 1fr; gap: 8px; } }
+</style>
+</head>
+<body>
+  <header>
+    <div class="logo">AETHER</div>
+    <nav><a href="#projects">Projects</a><a href="#studio">Studio</a><a href="#contact">Contact</a><a href="../index.html">← Portfolio</a></nav>
+  </header>
+  <section class="hero" id="studio">
+    <div>
+      <h1>Quiet Spatial<br>Architecture</h1>
+      <p>Residential villas, gallery spaces, and minimalist timber-and-concrete interiors shaped by natural daylight and proportion.</p>
+    </div>
+    <img src="../assets/05_aether.jpg" alt="Aether Studio Interior" />
+  </section>
+  <section class="index" id="projects">
+    <div class="proj" onclick="toggle(0)"><span class="num">01</span><span class="ptitle">Casa Travertine</span><span class="pmeta">Mallorca, Spain · 480 m²</span><span class="pmeta" style="text-align:right">2026 →</span></div>
+    <div class="detail" id="d0">Sunlit limestone villa organized around an internal olive courtyard. Features recessed oak joinery, cross-ventilation corridors, and radiant hydronic floors.</div>
+    <div class="proj" onclick="toggle(1)"><span class="num">02</span><span class="ptitle">Nordic Timber Pavilion</span><span class="pmeta">Oslo, Norway · 310 m²</span><span class="pmeta" style="text-align:right">2025 →</span></div>
+    <div class="detail" id="d1">Minimalist retreat crafted from locally milled larch and exposed architectural concrete overlooking the fjord. Designed for passive solar gain year-round.</div>
+    <div class="proj" onclick="toggle(2)"><span class="num">03</span><span class="ptitle">Atelier Kyoto</span><span class="pmeta">Kyoto, Japan · 220 m²</span><span class="pmeta" style="text-align:right">2025 →</span></div>
+    <div class="detail" id="d2">Adaptive reuse gallery balancing raw plaster walls, cedar screens, and filtered skylight illumination for contemporary sculpture exhibitions.</div>
+  </section>
+  <section class="contact" id="contact">
+    <div><h2 style="font-family:Georgia,serif;font-weight:400;font-size:32px;">Commission a Space</h2><p style="color:#b8b2a8;margin-top:6px;">Private consultations for residential &amp; cultural projects.</p></div>
+    <button class="btn" onclick="this.textContent='Inquiry Logged ✓'">Request Consultation</button>
+  </section>
+<script>
+const toggle = i => {
+  const el = document.getElementById("d"+i);
+  el.classList.toggle("open");
+};
+</script>
+</body>
+</html>
+

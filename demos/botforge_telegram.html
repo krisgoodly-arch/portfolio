@@ -1,0 +1,155 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    min-height: 100vh; width: 100%; overflow-x: auto; padding: 24px;
+    font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, sans-serif;
+    background: radial-gradient(circle at 18% 20%, #1d3557 0%, #0d1321 50%, #060911 100%);
+    color: #fff;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .frame {
+    width: 1240px; height: 676px; border-radius: 18px;
+    background: #101624; border: 1px solid rgba(148,163,184,0.2);
+    box-shadow: 0 42px 96px -24px rgba(0,0,0,0.85);
+    display: flex; flex-direction: column; overflow: hidden;
+  }
+  .topbar {
+    height: 56px; background: #0c111d; border-bottom: 1px solid rgba(148,163,184,0.12);
+    display: flex; align-items: center; justify-content: space-between; padding: 0 22px;
+  }
+  .brand { display: flex; align-items: center; gap: 10px; font-size: 17px; font-weight: 800; }
+  .tg-dot { width: 32px; height: 32px; border-radius: 10px; background: linear-gradient(135deg,#2AABEE,#6366f1); display: flex; align-items: center; justify-content: center; font-size: 16px; }
+  .pill { padding: 5px 12px; border-radius: 99px; font-size: 11px; font-weight: 700; background: rgba(42,171,238,0.16); color: #7dd3fc; border: 1px solid rgba(42,171,238,0.35); }
+  .grid { display: grid; grid-template-columns: 330px 1fr 370px; flex: 1; }
+  .col { padding: 20px; border-right: 1px solid rgba(148,163,184,0.1); display: flex; flex-direction: column; gap: 14px; }
+  .col:last-child { border-right: none; }
+  .h { font-size: 12px; font-weight: 700; color: #94a3b8; text-transform: uppercase; letter-spacing: 0.06em; }
+  .bot-card {
+    background: #161f33; border: 1px solid rgba(148,163,184,0.12); border-radius: 14px; padding: 13px 14px;
+    display: flex; justify-content: space-between; align-items: center;
+  }
+  .bot-card.active { border-color: rgba(42,171,238,0.55); background: rgba(42,171,238,0.08); }
+  .b-name { font-size: 13.5px; font-weight: 700; }
+  .b-sub { font-size: 11.5px; color: #94a3b8; margin-top: 2px; }
+  .on { font-size: 10.5px; color: #34d399; font-weight: 700; background: rgba(16,185,129,0.15); padding: 3px 8px; border-radius: 99px; }
+  .kpi-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .kpi { background: #161f33; border: 1px solid rgba(148,163,184,0.12); border-radius: 14px; padding: 14px; }
+  .kpi .v { font-size: 25px; font-weight: 800; margin: 4px 0 2px; }
+  .kpi .l { font-size: 11px; color: #94a3b8; }
+  .chart-card {
+    background: #161f33; border: 1px solid rgba(148,163,184,0.12); border-radius: 14px; padding: 16px;
+    display: flex; flex-direction: column; gap: 10px;
+  }
+  .integ {
+    display: flex; flex-wrap: wrap; gap: 8px;
+  }
+  .chip { padding: 7px 12px; border-radius: 10px; background: #1b253b; border: 1px solid rgba(148,163,184,0.16); font-size: 12px; font-weight: 600; color: #e2e8f0; }
+  /* Telegram preview */
+  .tg-win {
+    flex: 1; background: #0e1621; border-radius: 16px; border: 1px solid rgba(42,171,238,0.22);
+    display: flex; flex-direction: column; overflow: hidden;
+  }
+  .tg-head { background: #17212b; padding: 12px 14px; display: flex; align-items: center; gap: 10px; border-bottom: 1px solid rgba(255,255,255,0.06); }
+  .tg-av { width: 34px; height: 34px; border-radius: 50%; background: linear-gradient(135deg,#2AABEE,#6366f1); display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 13px; }
+  .chat { padding: 14px; flex: 1; display: flex; flex-direction: column; gap: 10px; font-size: 12px; line-height: 1.42; }
+  .msg-u { align-self: flex-end; background: #2b5278; padding: 9px 12px; border-radius: 12px 12px 2px 12px; max-width: 86%; }
+  .msg-b { align-self: flex-start; background: #182533; padding: 10px 12px; border-radius: 12px 12px 12px 2px; max-width: 92%; border: 1px solid rgba(42,171,238,0.2); }
+  .tg-btns { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-top: 4px; }
+  .tg-btn { background: #233346; border: 1px solid rgba(42,171,238,0.3); text-align: center; padding: 7px; border-radius: 8px; font-size: 11px; font-weight: 700; color: #7dd3fc; }
+  .tg-foot { background: #17212b; padding: 10px 12px; font-size: 11.5px; color: #64748b; display: flex; justify-content: space-between; }
+</style>
+</head>
+<body>
+  <div class="frame">
+    <div class="topbar">
+      <div class="brand"><div class="tg-dot">✈</div><span>BotForge AI — Telegram Bots & Mini Apps Studio</span></div>
+      <div style="display:flex;gap:10px;">
+        <span class="pill">Python · aiogram · FastAPI</span>
+        <span class="pill" style="background:rgba(16,185,129,0.16);color:#6ee7b7;border-color:rgba(16,185,129,0.35);">● 4 Bots Online</span>
+      </div>
+    </div>
+    <div class="grid">
+      <!-- Left: Bots -->
+      <div class="col">
+        <div class="h">Active Bots</div>
+        <div class="bot-card active"><div><div class="b-name">@AuraSalesAI_bot</div><div class="b-sub">AI Lead Qualifier + CRM</div></div><span class="on">LIVE</span></div>
+        <div class="bot-card"><div><div class="b-name">@ShopMiniApp_bot</div><div class="b-sub">Telegram Store + Payments</div></div><span class="on">LIVE</span></div>
+        <div class="bot-card"><div><div class="b-name">@CryptoAlertPro_bot</div><div class="b-sub">Webhooks &amp; Price Signals</div></div><span class="on">LIVE</span></div>
+        <div class="bot-card"><div><div class="b-name">@BookingClinic_bot</div><div class="b-sub">Calendar + SMS Reminders</div></div><span class="on">LIVE</span></div>
+        <div class="h" style="margin-top:8px;">Connected Integrations</div>
+        <div class="integ">
+          <span class="chip">OpenAI / Gemini</span>
+          <span class="chip">Stripe</span>
+          <span class="chip">YooKassa</span>
+          <span class="chip">PostgreSQL</span>
+          <span class="chip">Google Sheets</span>
+          <span class="chip">Webhook API</span>
+        </div>
+      </div>
+
+      <!-- Center: Stats -->
+      <div class="col">
+        <div class="h">Automation Performance (30 Days)</div>
+        <div class="kpi-grid">
+          <div class="kpi"><div class="l">Conversations Handled</div><div class="v">18,420</div><div style="font-size:11px;color:#34d399;font-weight:700;">+34.2% automated</div></div>
+          <div class="kpi"><div class="l">Lead Conversion</div><div class="v">27.8%</div><div style="font-size:11px;color:#7dd3fc;font-weight:700;">Avg reply: 1.4 sec</div></div>
+          <div class="kpi"><div class="l">Mini App Orders</div><div class="v">1,294</div><div style="font-size:11px;color:#34d399;font-weight:700;">$48,600 volume</div></div>
+          <div class="kpi"><div class="l">Uptime SLA</div><div class="v">99.98%</div><div style="font-size:11px;color:#94a3b8;">Docker + Webhook</div></div>
+        </div>
+        <div class="chart-card">
+          <div style="display:flex;justify-content:space-between;font-size:13px;font-weight:700;"><span>Daily Qualified Leads</span><span style="color:#34d399;">+29% WoW</span></div>
+          <svg width="100%" height="146" viewBox="0 0 460 146">
+            <defs>
+              <linearGradient id="g" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#2AABEE" stop-opacity="0.4"/>
+                <stop offset="100%" stop-color="#2AABEE" stop-opacity="0.02"/>
+              </linearGradient>
+            </defs>
+            <path d="M0 116 L58 98 L115 104 L172 74 L230 82 L288 48 L345 56 L402 28 L460 18 L460 146 L0 146 Z" fill="url(#g)"/>
+            <path d="M0 116 L58 98 L115 104 L172 74 L230 82 L288 48 L345 56 L402 28 L460 18" fill="none" stroke="#38bdf8" stroke-width="3.5" stroke-linecap="round"/>
+            <circle cx="402" cy="28" r="6" fill="#38bdf8" stroke="#fff" stroke-width="2"/>
+          </svg>
+        </div>
+        <div style="background:#161f33;border:1px solid rgba(148,163,184,0.12);border-radius:14px;padding:14px;font-size:12px;color:#cbd5e1;line-height:1.5;">
+          <b style="color:#fff;">Built-in Stack:</b> Python aiogram 3, FastAPI webhooks, Redis FSM, PostgreSQL, RAG knowledge base &amp; inline payment flows (Stripe / YooKassa).
+        </div>
+      </div>
+
+      <!-- Right: Live Telegram Preview -->
+      <div class="col">
+        <div class="h">Live Bot Preview</div>
+        <div class="tg-win">
+          <div class="tg-head">
+            <div class="tg-av">AI</div>
+            <div><div style="font-size:13px;font-weight:700;">Aura Sales AI</div><div style="font-size:10.5px;color:#38bdf8;">bot · responds in 1s</div></div>
+          </div>
+          <div class="chat">
+            <div class="msg-u">Hi! Need a custom dashboard + Telegram alerts for my store.</div>
+            <div class="msg-b">
+              Happy to help! I can connect your store API to a real-time dashboard and send instant Telegram alerts.<br><br>
+              <b>Estimated package:</b><br>
+              • Full dashboard + API sync<br>
+              • Automated Telegram notifications<br>
+              • Timeline: 5–7 days<br><br>
+              Choose your next step:
+              <div class="tg-btns">
+                <div class="tg-btn">Get Quote</div>
+                <div class="tg-btn">Book Call</div>
+              </div>
+            </div>
+            <div class="msg-u">Get Quote — let's include CSV export!</div>
+            <div class="msg-b">✅ Saved! Lead #482 synced to CRM &amp; manager notified with your requirements.</div>
+          </div>
+          <div class="tg-foot"><span>Write a message...</span><span>➤</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+<a href="../index.html" style="position:fixed;bottom:18px;left:18px;z-index:999;padding:9px 16px;border-radius:999px;background:rgba(15,23,42,0.9);color:#f8fafc;border:1px solid rgba(148,163,184,0.35);font-family:Segoe UI,sans-serif;font-size:13px;font-weight:700;text-decoration:none;backdrop-filter:blur(8px);">← Back to Portfolio</a></body>
+</html>
+
+
