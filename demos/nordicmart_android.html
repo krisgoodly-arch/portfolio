@@ -1,0 +1,164 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    min-height: 100vh; width: 100%; overflow-x: auto; padding: 24px;
+    font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, sans-serif;
+    background: linear-gradient(135deg, #f3f0e8 0%, #e7ece9 52%, #dde7e4 100%);
+    color: #0f172a;
+    display: flex; align-items: center; justify-content: center;
+    position: relative;
+  }
+  .header-tag { position: absolute; top: 32px; left: 56px; display: flex; align-items: center; gap: 12px; }
+  .badge {
+    padding: 6px 14px; border-radius: 999px;
+    background: #133c2e; color: #fff; font-size: 12px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase;
+  }
+  .brand-title { font-size: 20px; font-weight: 800; color: #0f172a; }
+  .brand-sub { position: absolute; top: 37px; right: 56px; font-size: 13px; color: #475569; font-weight: 600; }
+  .stage { display: flex; align-items: center; gap: 46px; margin-top: 38px; }
+  .phone {
+    width: 288px; height: 610px; border-radius: 44px;
+    background: #ffffff; border: 8px solid #1e293b;
+    box-shadow: 0 34px 70px -22px rgba(15,23,42,0.35);
+    overflow: hidden; display: flex; flex-direction: column;
+  }
+  .phone.center { width: 312px; height: 650px; transform: translateY(-10px); }
+  .notch { width: 84px; height: 22px; background: #1e293b; border-radius: 0 0 14px 14px; margin: 0 auto; }
+  .screen { padding: 14px 16px 16px; flex: 1; display: flex; flex-direction: column; gap: 12px; }
+  .status { display: flex; justify-content: space-between; font-size: 11px; color: #475569; margin-top: -12px; padding: 0 4px; font-weight: 600; }
+  .search {
+    background: #f1f5f9; border-radius: 14px; padding: 10px 14px; font-size: 12px; color: #64748b;
+    display: flex; justify-content: space-between; align-items: center;
+  }
+  .banner {
+    border-radius: 20px; padding: 16px;
+    background: linear-gradient(135deg, #133c2e 0%, #1e6049 100%);
+    color: #fff;
+  }
+  .banner .k { font-size: 10px; text-transform: uppercase; letter-spacing: 0.08em; color: #a7f3d0; font-weight: 700; }
+  .banner .h { font-size: 18px; font-weight: 800; margin: 4px 0 8px; }
+  .banner .cta { display: inline-block; background: #fff; color: #133c2e; font-size: 11px; font-weight: 800; padding: 6px 12px; border-radius: 99px; }
+  .cats { display: flex; gap: 8px; }
+  .cat { padding: 6px 12px; border-radius: 99px; font-size: 11px; font-weight: 700; background: #f1f5f9; color: #334155; }
+  .cat.on { background: #133c2e; color: #fff; }
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .prod {
+    background: #f8fafc; border-radius: 16px; padding: 10px; border: 1px solid #e2e8f0;
+  }
+  .p-img {
+    height: 82px; border-radius: 12px; margin-bottom: 8px;
+    display: flex; align-items: center; justify-content: center; font-size: 28px;
+  }
+  .p-name { font-size: 12px; font-weight: 700; color: #0f172a; }
+  .p-meta { display: flex; justify-content: space-between; align-items: center; margin-top: 6px; }
+  .p-price { font-size: 13px; font-weight: 800; color: #133c2e; }
+  .add { width: 24px; height: 24px; border-radius: 50%; background: #133c2e; color: #fff; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 14px; }
+  .hero-item {
+    height: 210px; border-radius: 22px; background: linear-gradient(135deg,#fef3c7,#fde68a);
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px;
+  }
+  .map-box {
+    flex: 1; border-radius: 20px; position: relative; overflow: hidden;
+    background: #e2ede8; border: 1px solid #cbd5e1;
+  }
+  .road { position: absolute; background: #ffffff; }
+  .pin {
+    position: absolute; width: 28px; height: 28px; border-radius: 50%;
+    background: #133c2e; color: #fff; font-size: 12px; font-weight: 800;
+    display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 0 0 6px rgba(19,60,46,0.22);
+  }
+  .eta-card {
+    background: #f8fafc; border-radius: 18px; padding: 14px; border: 1px solid #e2e8f0;
+  }
+  .btn-main { background: #133c2e; color: #fff; text-align: center; padding: 13px; border-radius: 16px; font-weight: 800; font-size: 13px; margin-top: auto; }
+  .bnav { height: 50px; border-top: 1px solid #e2e8f0; display: flex; align-items: center; justify-content: space-around; font-size: 10px; color: #64748b; }
+  .bnav .on { color: #133c2e; font-weight: 800; }
+</style>
+</head>
+<body>
+  <div class="header-tag">
+    <div class="badge">Flutter · Android · E-Commerce</div>
+    <div class="brand-title">NordicMart Express Delivery</div>
+  </div>
+  <div class="brand-sub">Live Tracking · Push Alerts · One-Tap Checkout</div>
+
+  <div class="stage">
+    <!-- Left Phone: Product Detail -->
+    <div class="phone">
+      <div class="notch"></div>
+      <div class="screen">
+        <div class="status"><span>12:30</span><span>5G ● 95%</span></div>
+        <div style="display:flex;justify-content:space-between;font-weight:700;font-size:13px;"><span>← Back</span><span>★ 4.9</span></div>
+        <div class="hero-item"><div style="font-size:66px;">🥐</div><div style="font-size:11px;font-weight:700;color:#78350f;">BAKED THIS MORNING</div></div>
+        <div style="font-size:19px;font-weight:800;">Artisan Butter Croissants</div>
+        <div style="font-size:12px;color:#64748b;line-height:1.4;">Box of 4 flaky sourdough croissants baked locally. Delivered warm in 15 minutes.</div>
+        <div style="display:flex;justify-content:space-between;align-items:center;padding:10px 12px;background:#f1f5f9;border-radius:14px;">
+          <span style="font-size:12px;font-weight:700;">Quantity</span>
+          <span style="font-size:14px;font-weight:800;">− &nbsp; 2 &nbsp; +</span>
+        </div>
+        <div style="display:flex;justify-content:space-between;font-size:15px;font-weight:800;"><span>Total</span><span style="color:#133c2e;">$13.80</span></div>
+        <div class="btn-main">Add to Cart · $13.80</div>
+      </div>
+    </div>
+
+    <!-- Center Phone: Feed -->
+    <div class="phone center">
+      <div class="notch"></div>
+      <div class="screen">
+        <div class="status"><span>12:30</span><span>5G ● 95%</span></div>
+        <div style="display:flex;justify-content:space-between;align-items:center;">
+          <div><div style="font-size:10.5px;color:#64748b;">Deliver to</div><div style="font-size:14px;font-weight:800;">24 Oak Ave · 15 min ▾</div></div>
+          <div style="background:#dcfce7;color:#166534;padding:5px 10px;border-radius:99px;font-size:11px;font-weight:800;">Bag (2)</div>
+        </div>
+        <div class="search"><span>Search groceries, bakery...</span><span>⌕</span></div>
+        <div class="banner">
+          <div class="k">Express Fresh Drop</div>
+          <div class="h">20% off first order</div>
+          <div class="cta">Use NORDIC20</div>
+        </div>
+        <div class="cats"><span class="cat on">All</span><span class="cat">Bakery</span><span class="cat">Produce</span><span class="cat">Coffee</span></div>
+        <div class="grid">
+          <div class="prod"><div class="p-img" style="background:#fef3c7;">🥑</div><div class="p-name">Organic Avocado</div><div class="p-meta"><span class="p-price">$4.50</span><span class="add">+</span></div></div>
+          <div class="prod"><div class="p-img" style="background:#fee2e2;">🍓</div><div class="p-name">Sweet Strawberries</div><div class="p-meta"><span class="p-price">$5.90</span><span class="add">+</span></div></div>
+          <div class="prod"><div class="p-img" style="background:#e0f2fe;">🥛</div><div class="p-name">Oat Barista Milk</div><div class="p-meta"><span class="p-price">$3.80</span><span class="add">+</span></div></div>
+          <div class="prod"><div class="p-img" style="background:#dcfce7;">🥗</div><div class="p-name">Green Bowl Mix</div><div class="p-meta"><span class="p-price">$6.20</span><span class="add">+</span></div></div>
+        </div>
+      </div>
+      <div class="bnav"><span class="on">Shop</span><span>Search</span><span>Orders</span><span>Account</span></div>
+    </div>
+
+    <!-- Right Phone: Live Tracking -->
+    <div class="phone">
+      <div class="notch"></div>
+      <div class="screen">
+        <div class="status"><span>12:30</span><span>5G ● 95%</span></div>
+        <div style="font-size:17px;font-weight:800;">Live Order Tracking</div>
+        <div class="map-box">
+          <div class="road" style="width:100%;height:14px;top:90px;transform:rotate(-12deg);"></div>
+          <div class="road" style="width:14px;height:100%;left:110px;transform:rotate(14deg);"></div>
+          <div class="road" style="width:100%;height:10px;bottom:78px;transform:rotate(8deg);"></div>
+          <svg style="position:absolute;inset:0;" width="256" height="290">
+            <path d="M58 210 Q125 140 185 88" fill="none" stroke="#133c2e" stroke-width="4" stroke-dasharray="7 6"/>
+          </svg>
+          <div class="pin" style="left:44px;bottom:52px;">S</div>
+          <div class="pin" style="right:42px;top:64px;background:#0ea5e9;">●</div>
+        </div>
+        <div class="eta-card">
+          <div style="font-size:11px;color:#64748b;font-weight:700;">ESTIMATED ARRIVAL</div>
+          <div style="font-size:24px;font-weight:800;color:#133c2e;margin:2px 0 6px;">12 minutes</div>
+          <div style="height:6px;background:#e2e8f0;border-radius:99px;overflow:hidden;"><div style="width:68%;height:100%;background:#133c2e;border-radius:99px;"></div></div>
+          <div style="font-size:12px;color:#334155;margin-top:8px;">Courier: <b>Daniel K.</b> · On electric bike</div>
+        </div>
+        <div class="btn-main">Message Courier</div>
+      </div>
+    </div>
+  </div>
+<a href="../index.html" style="position:fixed;bottom:18px;left:18px;z-index:999;padding:9px 16px;border-radius:999px;background:rgba(15,23,42,0.9);color:#f8fafc;border:1px solid rgba(148,163,184,0.35);font-family:Segoe UI,sans-serif;font-size:13px;font-weight:700;text-decoration:none;backdrop-filter:blur(8px);">← Back to Portfolio</a></body>
+</html>
+
+

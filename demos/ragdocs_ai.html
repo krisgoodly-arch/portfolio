@@ -1,0 +1,138 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    min-height: 100vh; width: 100%; overflow-x: auto; padding: 24px;
+    font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, sans-serif;
+    background: radial-gradient(circle at 18% 18%, #2e1065 0%, #0f1024 48%, #070812 100%);
+    color: #f8fafc;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .window {
+    width: 1244px; height: 678px; border-radius: 18px;
+    background: #101222; border: 1px solid rgba(167,139,250,0.24);
+    box-shadow: 0 42px 96px -24px rgba(0,0,0,0.85);
+    display: flex; flex-direction: column; overflow: hidden;
+  }
+  .bar {
+    height: 54px; background: #0c0e1c; border-bottom: 1px solid rgba(255,255,255,0.08);
+    display: flex; align-items: center; justify-content: space-between; padding: 0 22px;
+  }
+  .logo { display: flex; align-items: center; gap: 10px; font-size: 16px; font-weight: 800; }
+  .logo-ic { width: 30px; height: 30px; border-radius: 9px; background: linear-gradient(135deg,#8b5cf6,#06b6d4); display: flex; align-items: center; justify-content: center; font-size: 14px; }
+  .tag { font-size: 11px; padding: 5px 12px; border-radius: 99px; background: rgba(139,92,246,0.18); color: #c4b5fd; border: 1px solid rgba(139,92,246,0.38); font-weight: 700; }
+  .layout { display: grid; grid-template-columns: 278px 1fr 300px; flex: 1; }
+  .col { padding: 18px; border-right: 1px solid rgba(255,255,255,0.07); display: flex; flex-direction: column; gap: 12px; }
+  .col:last-child { border-right: none; }
+  .h { font-size: 11px; font-weight: 700; color: #94a3b8; text-transform: uppercase; letter-spacing: 0.08em; }
+  .doc {
+    background: #171a30; border: 1px solid rgba(255,255,255,0.08); border-radius: 12px; padding: 11px 12px;
+    display: flex; justify-content: space-between; align-items: center; font-size: 12px;
+  }
+  .doc.on { border-color: rgba(139,92,246,0.55); background: rgba(139,92,246,0.12); }
+  .d-name { font-weight: 700; color: #f1f5f9; }
+  .d-sub { font-size: 10.5px; color: #94a3b8; margin-top: 2px; }
+  .ok { font-size: 10px; font-weight: 700; color: #34d399; background: rgba(16,185,129,0.16); padding: 3px 8px; border-radius: 99px; }
+  .btn-up {
+    margin-top: auto; background: linear-gradient(135deg,#7c3aed,#2563eb); border-radius: 12px;
+    text-align: center; padding: 11px; font-size: 12.5px; font-weight: 700;
+  }
+  /* Chat center */
+  .chat-wrap { padding: 20px 24px; display: flex; flex-direction: column; gap: 14px; flex: 1; }
+  .q {
+    align-self: flex-end; max-width: 82%; background: #262b4a; border: 1px solid rgba(167,139,250,0.28);
+    padding: 12px 15px; border-radius: 14px 14px 4px 14px; font-size: 13px; line-height: 1.45;
+  }
+  .a {
+    background: #15182d; border: 1px solid rgba(255,255,255,0.09); border-radius: 14px;
+    padding: 15px 17px; font-size: 12.8px; line-height: 1.55; color: #e2e8f0;
+  }
+  .cite {
+    display: inline-block; padding: 1px 6px; border-radius: 6px; font-size: 11px; font-weight: 700;
+    background: rgba(6,182,212,0.18); color: #67e8f9; margin: 0 2px;
+  }
+  .sources { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 12px; }
+  .src-card { background: #1d213d; border: 1px solid rgba(103,232,249,0.25); border-radius: 10px; padding: 10px 12px; font-size: 11px; }
+  .input-bar {
+    margin-top: auto; background: #171a30; border: 1px solid rgba(167,139,250,0.3);
+    border-radius: 14px; padding: 12px 16px; display: flex; justify-content: space-between; align-items: center;
+    font-size: 12.5px; color: #94a3b8;
+  }
+  .send { background: #8b5cf6; color: #fff; font-weight: 700; font-size: 11.5px; padding: 7px 14px; border-radius: 9px; }
+  /* Right metrics */
+  .kpi { background: #171a30; border: 1px solid rgba(255,255,255,0.08); border-radius: 12px; padding: 13px; }
+  .kpi .l { font-size: 10.5px; color: #94a3b8; text-transform: uppercase; letter-spacing: 0.06em; }
+  .kpi .v { font-size: 22px; font-weight: 800; margin: 4px 0 2px; }
+  .kpi .s { font-size: 11px; color: #34d399; font-weight: 600; }
+  .bar-bg { height: 7px; border-radius: 99px; background: rgba(255,255,255,0.08); margin-top: 6px; overflow: hidden; }
+  .bar-fg { height: 100%; border-radius: 99px; background: linear-gradient(90deg,#8b5cf6,#06b6d4); }
+</style>
+</head>
+<body>
+  <div class="window">
+    <div class="bar">
+      <div class="logo"><div class="logo-ic">✦</div><span>RAGDocs AI — Enterprise Knowledge Base &amp; Semantic Search</span></div>
+      <div style="display:flex;gap:10px;">
+        <span class="tag">Python · FastAPI · pgvector</span>
+        <span class="tag" style="background:rgba(16,185,129,0.16);color:#6ee7b7;border-color:rgba(16,185,129,0.38);">● 14,820 Chunks Indexed</span>
+      </div>
+    </div>
+    <div class="layout">
+      <!-- Left: Knowledge Sources -->
+      <div class="col">
+        <div class="h">Connected Sources</div>
+        <div class="doc on"><div><div class="d-name">Enterprise_SLA_2026.pdf</div><div class="d-sub">84 pages · Vectorized</div></div><span class="ok">READY</span></div>
+        <div class="doc"><div><div class="d-name">API_Reference_v4.md</div><div class="d-sub">142 endpoints · Synced</div></div><span class="ok">READY</span></div>
+        <div class="doc"><div><div class="d-name">Onboarding_Playbook</div><div class="d-sub">Notion Workspace · Live</div></div><span class="ok">SYNC</span></div>
+        <div class="doc"><div><div class="d-name">Support_Tickets_Q1.csv</div><div class="d-sub">4,210 rows · Embedded</div></div><span class="ok">READY</span></div>
+        <div class="doc"><div><div class="d-name">Security_Compliance.pdf</div><div class="d-sub">SOC 2 · 38 pages</div></div><span class="ok">READY</span></div>
+        <div class="btn-up">+ Upload PDF / Connect Notion</div>
+      </div>
+
+      <!-- Center: Cited RAG Answer -->
+      <div class="chat-wrap">
+        <div class="h">AI Assistant · Grounded With Source Citations</div>
+        <div class="q">What is our uptime guarantee for Enterprise plans, and what happens if response time exceeds the SLA?</div>
+        <div class="a">
+          Under the 2026 Enterprise Agreement, uptime is guaranteed at <b>99.95% monthly availability</b> <span class="cite">[1]</span> with a maximum initial response time of <b>15 minutes for Severity-1 incidents</b> <span class="cite">[2]</span>.<br><br>
+          If monthly availability falls below threshold, clients automatically receive service credits:
+          <ul style="margin:8px 0 0 18px;display:flex;flex-direction:column;gap:4px;">
+            <li><b>99.90% – 99.94%:</b> 10% credit on next invoice <span class="cite">[1]</span></li>
+            <li><b>Below 99.90%:</b> 25% credit + dedicated post-mortem within 48h <span class="cite">[2]</span></li>
+          </ul>
+          <div class="sources">
+            <div class="src-card"><b style="color:#67e8f9;">[1] Enterprise_SLA_2026.pdf</b><div style="color:#94a3b8;margin-top:3px;">Page 14 · Match score: 0.94</div></div>
+            <div class="src-card"><b style="color:#67e8f9;">[2] Security_Compliance.pdf</b><div style="color:#94a3b8;margin-top:3px;">Page 27 · Match score: 0.89</div></div>
+          </div>
+        </div>
+        <div class="q">Generate a short client-friendly summary for email.</div>
+        <div class="a" style="padding:12px 16px;">Draft ready: <i>"Our Enterprise plan guarantees 99.95% uptime with 15-min critical incident response and automatic SLA service credits…"</i></div>
+        <div class="input-bar"><span>Ask anything across your internal docs, PDFs, and API specs…</span><span class="send">Ask AI ↵</span></div>
+      </div>
+
+      <!-- Right: RAG Telemetry -->
+      <div class="col">
+        <div class="h">Pipeline Telemetry</div>
+        <div class="kpi"><div class="l">Retrieval Accuracy</div><div class="v">96.2%</div><div class="s">Hybrid BM25 + Cosine</div></div>
+        <div class="kpi"><div class="l">Avg Query Latency</div><div class="v">0.84 s</div><div class="s">Streaming SSE response</div></div>
+        <div class="kpi"><div class="l">Hallucination Rate</div><div class="v">&lt; 0.7%</div><div class="s">Strict citation guard</div></div>
+        <div class="kpi">
+          <div class="l">Vector Index Storage</div>
+          <div style="display:flex;justify-content:space-between;font-size:12px;margin-top:6px;"><b>PostgreSQL pgvector</b><span>62%</span></div>
+          <div class="bar-bg"><div class="bar-fg" style="width:62%;"></div></div>
+        </div>
+        <div class="kpi" style="margin-top:auto;">
+          <div class="l">Monthly API Spend</div>
+          <div class="v">$42.18</div>
+          <div class="s" style="color:#c4b5fd;">Semantic cache saved 64%</div>
+        </div>
+      </div>
+    </div>
+  </div>
+<a href="../index.html" style="position:fixed;bottom:18px;left:18px;z-index:999;padding:9px 16px;border-radius:999px;background:rgba(15,23,42,0.9);color:#f8fafc;border:1px solid rgba(148,163,184,0.35);font-family:Segoe UI,sans-serif;font-size:13px;font-weight:700;text-decoration:none;backdrop-filter:blur(8px);">← Back to Portfolio</a></body>
+</html>
+
+

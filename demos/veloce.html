@@ -1,0 +1,89 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>VELOCE — Luxury Exotic Car Rentals</title>
+<style>
+  :root { --bg: #08080a; --panel: #111115; --gold: #d4af37; --text: #f5f5f7; --muted: #a1a1aa; --border: rgba(255,255,255,0.12); }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: "Inter", "Segoe UI", system-ui, sans-serif; background: var(--bg); color: var(--text); min-height: 100vh; }
+  nav { display: flex; justify-content: space-between; align-items: center; padding: 20px 6%; border-bottom: 1px solid rgba(255,255,255,0.08); position: sticky; top: 0; background: rgba(8,8,10,0.88); backdrop-filter: blur(12px); z-index: 20; }
+  .logo { font-size: 22px; font-weight: 800; letter-spacing: 0.24em; }
+  .links { display: flex; gap: 30px; font-size: 13.5px; color: var(--muted); }
+  .links a { color: inherit; text-decoration: none; }
+  .links a:hover { color: #fff; }
+  .btn-gold { padding: 10px 20px; border-radius: 999px; border: 1px solid var(--gold); color: var(--gold); background: rgba(212,175,55,0.08); font-weight: 700; font-size: 13px; cursor: pointer; text-decoration: none; transition: .2s; }
+  .btn-gold:hover, .btn-solid { background: var(--gold); color: #0a0a0c; border-color: var(--gold); }
+  .hero { min-height: 76vh; display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 40px; padding: 48px 6%; background: radial-gradient(circle at 74% 48%, rgba(212,175,55,0.12), transparent 45%); }
+  .eyebrow { display: inline-block; padding: 6px 14px; border-radius: 999px; border: 1px solid rgba(212,175,55,0.45); color: var(--gold); font-size: 11px; letter-spacing: 0.14em; font-weight: 700; margin-bottom: 20px; }
+  h1 { font-family: Georgia, "Times New Roman", serif; font-size: clamp(42px, 5vw, 68px); font-weight: 400; line-height: 1.05; margin-bottom: 20px; }
+  .lead { color: var(--muted); font-size: 16px; max-width: 460px; line-height: 1.6; }
+  .car-frame { border-radius: 20px; overflow: hidden; border: 1px solid var(--border); box-shadow: 0 36px 80px -24px rgba(0,0,0,0.9); }
+  .car-frame img { width: 100%; display: block; }
+  .book-bar { margin: -24px 6% 48px; background: rgba(18,18,22,0.92); backdrop-filter: blur(16px); border: 1px solid var(--border); border-radius: 16px; padding: 14px; display: grid; grid-template-columns: 1.2fr 1fr 1fr auto; gap: 12px; position: relative; z-index: 10; }
+  .book-bar input, .book-bar select { background: #0c0c0f; border: 1px solid var(--border); color: #fff; padding: 13px 14px; border-radius: 10px; font-size: 13.5px; }
+  .section { padding: 48px 6% 72px; }
+  .section h2 { font-family: Georgia, serif; font-size: 36px; font-weight: 400; margin-bottom: 26px; }
+  .fleet { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; }
+  .car { background: var(--panel); border: 1px solid var(--border); border-radius: 16px; padding: 22px; display: flex; flex-direction: column; gap: 10px; transition: .2s; }
+  .car:hover { border-color: rgba(212,175,55,0.55); transform: translateY(-3px); }
+  .car .cat { font-size: 11px; color: var(--gold); text-transform: uppercase; letter-spacing: 0.12em; font-weight: 700; }
+  .car h3 { font-size: 20px; font-weight: 700; }
+  .car .specs { color: var(--muted); font-size: 13px; }
+  .car .foot { display: flex; justify-content: space-between; align-items: center; margin-top: 10px; padding-top: 12px; border-top: 1px solid rgba(255,255,255,0.08); }
+  .toast { position: fixed; bottom: 24px; right: 24px; background: var(--gold); color: #0a0a0c; padding: 12px 20px; border-radius: 12px; font-weight: 800; display: none; }
+  @media (max-width: 900px) { .hero { grid-template-columns: 1fr; } .book-bar { grid-template-columns: 1fr; margin-top: 12px; } .links { display: none; } }
+</style>
+</head>
+<body>
+  <nav>
+    <div class="logo">VELOCE</div>
+    <div class="links"><a href="#fleet">Fleet</a><a href="#fleet">Concierge</a><a href="#fleet">Locations</a><a href="../index.html">← Portfolio</a></div>
+    <button class="btn-gold" onclick="document.getElementById('loc').focus()">Book Now</button>
+  </nav>
+  <section class="hero">
+    <div>
+      <div class="eyebrow">EXPERIENCE VELOCE</div>
+      <h1>Drive Beyond<br>Ordinary</h1>
+      <p class="lead">Curated luxury hypercar &amp; exotic rentals for extraordinary journeys across Dubai, Monaco, Miami, and Geneva.</p>
+    </div>
+    <div class="car-frame"><img src="../assets/04_veloce.jpg" alt="Veloce Hypercar" /></div>
+  </section>
+  <form class="book-bar" id="bookForm">
+    <select id="loc"><option>Dubai Marina</option><option>Monaco Harbor</option><option>Miami Design District</option><option>Geneva Airport</option></select>
+    <input id="date" type="date" required />
+    <select id="cat"><option>All Categories</option><option>Hypercar</option><option>Supercar</option><option>Grand Tourer</option></select>
+    <button type="submit" class="btn-gold btn-solid" style="padding:13px 26px;">Check Availability</button>
+  </form>
+  <section class="section" id="fleet">
+    <h2>Signature Fleet</h2>
+    <div class="fleet" id="fleetGrid"></div>
+  </section>
+  <div class="toast" id="toast"></div>
+<script>
+const cars = [
+  { name:"Ferrari F8 Tributo", cat:"Supercar", hp:"710 HP · 0–100 in 2.9s · V8 Twin-Turbo", price:1450 },
+  { name:"Lamborghini Huracán Tecnica", cat:"Supercar", hp:"640 HP · 0–100 in 3.2s · Naturally Aspirated V10", price:1390 },
+  { name:"Porsche 911 GT3 RS", cat:"Grand Tourer", hp:"518 HP · 0–100 in 3.2s · Track Package", price:1180 },
+  { name:"McLaren 750S Coupe", cat:"Hypercar", hp:"740 HP · 0–100 in 2.8s · Carbon Monocage", price:1680 },
+  { name:"Rolls-Royce Spectre", cat:"Grand Tourer", hp:"577 HP · All-Electric Ultra-Luxury", price:1820 },
+  { name:"Bugatti Tourbillon Reserve", cat:"Hypercar", hp:"1,800 HP · Private Concierge Delivery", price:6500 }
+];
+const toast = m => { const t = document.getElementById("toast"); t.textContent=m; t.style.display="block"; setTimeout(()=>t.style.display="none",2800); };
+function render(cat="All Categories") {
+  fleetGrid.innerHTML = cars.filter(c=>cat==="All Categories"||c.cat===cat).map(c=>`
+    <div class="car">
+      <div class="cat">${c.cat}</div>
+      <h3>${c.name}</h3>
+      <div class="specs">${c.hp}</div>
+      <div class="foot"><span><b style="font-size:20px">$${c.price.toLocaleString()}</b> <span style="color:var(--muted);font-size:12px">/ day</span></span><button class="btn-gold" onclick="toast('Reserved inquiry for ${c.name} in '+loc.value)">Reserve</button></div>
+    </div>`).join("");
+}
+bookForm.onsubmit = e => { e.preventDefault(); render(cat.value); toast(`Available fleet updated for ${loc.value}`); document.getElementById("fleet").scrollIntoView({behavior:"smooth"}); };
+date.valueAsDate = new Date();
+render();
+</script>
+</body>
+</html>
+

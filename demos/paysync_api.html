@@ -1,0 +1,126 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    min-height: 100vh; width: 100%; overflow-x: auto; padding: 24px;
+    font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, sans-serif;
+    background: radial-gradient(circle at 82% 16%, #0c4a6e 0%, #0f172a 50%, #070b14 100%);
+    color: #f8fafc;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .window {
+    width: 1244px; height: 678px; border-radius: 18px;
+    background: #0f172a; border: 1px solid rgba(56,189,248,0.22);
+    box-shadow: 0 42px 96px -24px rgba(0,0,0,0.85);
+    display: flex; flex-direction: column; overflow: hidden;
+  }
+  .bar {
+    height: 54px; background: #0b1120; border-bottom: 1px solid rgba(148,163,184,0.14);
+    display: flex; align-items: center; justify-content: space-between; padding: 0 22px;
+  }
+  .logo { display: flex; align-items: center; gap: 10px; font-size: 16px; font-weight: 800; }
+  .ic { width: 30px; height: 30px; border-radius: 9px; background: linear-gradient(135deg,#0ea5e9,#10b981); display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 15px; }
+  .tag { font-size: 11px; padding: 5px 12px; border-radius: 99px; background: rgba(14,165,233,0.16); color: #7dd3fc; border: 1px solid rgba(14,165,233,0.36); font-weight: 700; }
+  .body { padding: 22px 26px; flex: 1; display: flex; flex-direction: column; gap: 18px; }
+  .top { display: flex; justify-content: space-between; align-items: center; }
+  .kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+  .kpi { background: #162033; border: 1px solid rgba(148,163,184,0.12); border-radius: 14px; padding: 14px 16px; }
+  .kpi .l { font-size: 11px; color: #94a3b8; text-transform: uppercase; letter-spacing: 0.06em; }
+  .kpi .v { font-size: 26px; font-weight: 800; margin: 4px 0 3px; }
+  .kpi .s { font-size: 11.5px; color: #34d399; font-weight: 700; }
+  .split { display: grid; grid-template-columns: 1.25fr 1fr; gap: 16px; flex: 1; }
+  .card {
+    background: #131c2e; border: 1px solid rgba(148,163,184,0.12); border-radius: 14px;
+    overflow: hidden; display: flex; flex-direction: column;
+  }
+  .ch { background: #0e1626; padding: 12px 16px; font-size: 12px; font-weight: 700; color: #cbd5e1; border-bottom: 1px solid rgba(148,163,184,0.1); display: flex; justify-content: space-between; }
+  .row {
+    display: grid; grid-template-columns: 74px 1.8fr 86px 78px; align-items: center;
+    padding: 11px 16px; font-size: 12px; border-bottom: 1px solid rgba(148,163,184,0.07);
+    font-family: "Consolas", monospace;
+  }
+  .m { display: inline-block; text-align: center; padding: 3px 6px; border-radius: 6px; font-weight: 700; font-size: 10.5px; }
+  .post { background: rgba(16,185,129,0.18); color: #34d399; }
+  .get { background: rgba(56,189,248,0.18); color: #38bdf8; }
+  .code {
+    padding: 15px 17px; font-family: "Consolas", monospace; font-size: 12px; line-height: 1.62;
+    color: #cbd5e1; flex: 1;
+  }
+  .k { color: #7dd3fc; }
+  .str { color: #86efac; }
+  .num { color: #fbbf24; }
+  .pill { padding: 3px 9px; border-radius: 99px; font-size: 10.5px; font-weight: 700; background: rgba(16,185,129,0.16); color: #34d399; }
+  .foot { display: flex; justify-content: space-between; align-items: center; background: #0b1120; border: 1px solid rgba(148,163,184,0.14); border-radius: 12px; padding: 11px 16px; font-size: 12px; color: #94a3b8; }
+</style>
+</head>
+<body>
+  <div class="window">
+    <div class="bar">
+      <div class="logo"><div class="ic">⇄</div><span>PaySync — SaaS REST API, Billing &amp; Webhook Gateway</span></div>
+      <div style="display:flex;gap:10px;">
+        <span class="tag">Node.js · PostgreSQL · Stripe</span>
+        <span class="tag" style="background:rgba(16,185,129,0.16);color:#6ee7b7;border-color:rgba(16,185,129,0.36);">● All Services Healthy</span>
+      </div>
+    </div>
+    <div class="body">
+      <div class="top">
+        <div>
+          <div style="font-size:21px;font-weight:800;">API &amp; Webhook Delivery Console</div>
+          <div style="font-size:12.5px;color:#94a3b8;margin-top:2px;">Multi-tenant SaaS billing · Idempotent Stripe webhooks · Automated retries &amp; OpenAPI docs</div>
+        </div>
+        <div style="display:flex;gap:10px;">
+          <span class="tag" style="background:#1e293b;color:#e2e8f0;border-color:rgba(148,163,184,0.22);padding:8px 14px;">OpenAPI 3.1 Spec</span>
+          <span class="tag" style="background:#0284c7;color:#fff;border:none;padding:8px 16px;">+ Create API Key</span>
+        </div>
+      </div>
+
+      <div class="kpis">
+        <div class="kpi"><div class="l">API Requests (24h)</div><div class="v">1.42M</div><div class="s">99.98% HTTP 2xx</div></div>
+        <div class="kpi"><div class="l">Median Latency (p50)</div><div class="v">48 ms</div><div class="s">Redis cache hit: 84%</div></div>
+        <div class="kpi"><div class="l">Webhooks Delivered</div><div class="v">98,410</div><div class="s">Auto-retry queue: 0</div></div>
+        <div class="kpi"><div class="l">Processed Volume</div><div class="v">$284.5K</div><div class="s">Stripe + YooKassa</div></div>
+      </div>
+
+      <div class="split">
+        <div class="card">
+          <div class="ch"><span>Live Endpoints &amp; Webhook Events</span><span style="color:#34d399;">● Streaming</span></div>
+          <div class="row"><span><span class="m post">POST</span></span><span>/v1/checkout/sessions</span><span style="color:#34d399;">200 OK</span><span style="color:#94a3b8;text-align:right;">42 ms</span></div>
+          <div class="row"><span><span class="m post">POST</span></span><span>/v1/webhooks/stripe</span><span style="color:#34d399;">200 OK</span><span style="color:#94a3b8;text-align:right;">19 ms</span></div>
+          <div class="row"><span><span class="m get">GET</span></span><span>/v1/tenants/{id}/usage</span><span style="color:#34d399;">200 OK</span><span style="color:#94a3b8;text-align:right;">14 ms</span></div>
+          <div class="row"><span><span class="m post">POST</span></span><span>/v1/invoices/issue</span><span style="color:#34d399;">201 OK</span><span style="color:#94a3b8;text-align:right;">64 ms</span></div>
+          <div class="row"><span><span class="m get">GET</span></span><span>/v1/subscriptions/active</span><span style="color:#34d399;">200 OK</span><span style="color:#94a3b8;text-align:right;">22 ms</span></div>
+          <div class="row"><span><span class="m post">POST</span></span><span>/v1/crm/sync-customer</span><span style="color:#34d399;">200 OK</span><span style="color:#94a3b8;text-align:right;">51 ms</span></div>
+          <div class="row" style="border-bottom:none;"><span><span class="m get">GET</span></span><span>/v1/health/db-pool</span><span style="color:#34d399;">200 OK</span><span style="color:#94a3b8;text-align:right;">4 ms</span></div>
+        </div>
+
+        <div class="card">
+          <div class="ch"><span>Webhook Payload · invoice.paid</span><span class="pill">VERIFIED HMAC</span></div>
+          <div class="code">{
+  <span class="k">"event_id"</span>: <span class="str">"evt_92k8m4pL01"</span>,
+  <span class="k">"type"</span>: <span class="str">"invoice.paid"</span>,
+  <span class="k">"tenant_id"</span>: <span class="str">"org_acme_corp"</span>,
+  <span class="k">"amount_cents"</span>: <span class="num">14900</span>,
+  <span class="k">"currency"</span>: <span class="str">"usd"</span>,
+  <span class="k">"subscription"</span>: {
+    <span class="k">"plan"</span>: <span class="str">"enterprise_monthly"</span>,
+    <span class="k">"status"</span>: <span class="str">"active"</span>
+  },
+  <span class="k">"idempotency_key"</span>: <span class="str">"idem_3a9f7c21"</span>,
+  <span class="k">"delivered_ms"</span>: <span class="num">19</span>
+}</div>
+        </div>
+      </div>
+
+      <div class="foot">
+        <span><b>Architecture:</b> Docker · PostgreSQL · Redis Queue · JWT/RBAC · Rate Limiting · Zero-downtime CI/CD</span>
+        <span style="color:#34d399;font-weight:700;">● SLA 99.98%</span>
+      </div>
+    </div>
+  </div>
+<a href="../index.html" style="position:fixed;bottom:18px;left:18px;z-index:999;padding:9px 16px;border-radius:999px;background:rgba(15,23,42,0.9);color:#f8fafc;border:1px solid rgba(148,163,184,0.35);font-family:Segoe UI,sans-serif;font-size:13px;font-weight:700;text-decoration:none;backdrop-filter:blur(8px);">← Back to Portfolio</a></body>
+</html>
+
+

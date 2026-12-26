@@ -1,0 +1,75 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>PULSEFIT — Train Smarter Every Day</title>
+<style>
+  :root { --bg: #0f1114; --card: #171a1f; --lime: #c6f135; --text: #fff; --muted: #9ca3af; --border: rgba(255,255,255,0.1); }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: "Inter", "Segoe UI", system-ui, sans-serif; background: var(--bg); color: var(--text); }
+  nav { display: flex; justify-content: space-between; align-items: center; padding: 20px 6%; border-bottom: 1px solid var(--border); }
+  .logo { font-size: 20px; font-weight: 900; letter-spacing: 0.08em; }
+  .logo span { color: var(--lime); }
+  .links { display: flex; gap: 28px; font-size: 13.5px; color: var(--muted); }
+  .links a { color: inherit; text-decoration: none; }
+  .cta { background: var(--lime); color: #0b0d0f; border: none; padding: 11px 22px; border-radius: 999px; font-weight: 800; cursor: pointer; font-size: 13px; }
+  .hero { display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 40px; padding: 56px 6%; align-items: center; }
+  h1 { font-size: clamp(42px, 5.4vw, 72px); font-weight: 900; line-height: 1.02; letter-spacing: -0.03em; }
+  h1 span { color: var(--lime); }
+  .lead { color: var(--muted); font-size: 16.5px; margin: 18px 0 26px; max-width: 460px; line-height: 1.6; }
+  .stats { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .stat { background: var(--card); border: 1px solid var(--border); border-radius: 18px; padding: 22px; }
+  .stat .v { font-size: 38px; font-weight: 900; color: var(--lime); }
+  .bar { height: 8px; background: #262b33; border-radius: 99px; margin-top: 10px; overflow: hidden; }
+  .bar div { height: 100%; background: var(--lime); border-radius: 99px; transition: width .4s; }
+  .sec { padding: 36px 6% 72px; }
+  .plans { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 18px; margin-top: 22px; }
+  .plan { background: var(--card); border: 1px solid var(--border); border-radius: 18px; padding: 24px; display: flex; flex-direction: column; gap: 10px; }
+  .plan.hot { border-color: var(--lime); }
+  .plan .p { font-size: 34px; font-weight: 900; }
+  .calc { background: var(--card); border: 1px solid var(--border); border-radius: 18px; padding: 24px; margin-top: 30px; display: grid; grid-template-columns: repeat(auto-fit, minmax(160px,1fr)); gap: 14px; align-items: end; }
+  .calc input, .calc select { width: 100%; background: #0b0d0f; border: 1px solid var(--border); color: #fff; padding: 10px 12px; border-radius: 10px; margin-top: 6px; }
+  @media (max-width: 850px) { .hero { grid-template-columns: 1fr; } .links { display: none; } }
+</style>
+</head>
+<body>
+  <nav>
+    <div class="logo">PULSE<span>FIT</span></div>
+    <div class="links"><a href="#programs">Programs</a><a href="#calc">Calorie Calc</a><a href="../index.html">← Portfolio</a></div>
+    <button class="cta" onclick="document.getElementById('programs').scrollIntoView({behavior:'smooth'})">Start Free</button>
+  </nav>
+  <section class="hero">
+    <div>
+      <h1>Train <span>Smarter</span><br>Every Day</h1>
+      <p class="lead">Adaptive strength &amp; conditioning plans, smart nutrition tracking, and live streak coaching built for consistency.</p>
+      <button class="cta" style="padding:14px 30px;font-size:15px;" onclick="bumpGoal()">Log Workout (+10%)</button>
+    </div>
+    <div class="stats">
+      <div class="stat"><div style="color:var(--muted);font-size:12px;">DAILY GOAL</div><div class="v" id="goalVal">84%</div><div class="bar"><div id="goalBar" style="width:84%"></div></div></div>
+      <div class="stat"><div style="color:var(--muted);font-size:12px;">WORKOUT STREAK</div><div class="v" id="streakVal">14d</div><div style="color:#34d399;font-size:12.5px;margin-top:8px;font-weight:700;">Personal best!</div></div>
+      <div class="stat" style="grid-column:span 2;padding:10px;"><img src="../assets/08_pulsefit.jpg" style="width:100%;border-radius:12px;display:block;" alt="PulseFit" /></div>
+    </div>
+  </section>
+  <section class="sec" id="programs">
+    <h2 style="font-size:32px;font-weight:900;">Coaching Programs</h2>
+    <div class="plans">
+      <div class="plan"><h3>Starter</h3><div class="p">$0</div><div style="color:var(--muted);font-size:13.5px;">Basic workout tracker, 3 routines, weekly summary.</div><button class="cta" onclick="this.textContent='Selected ✓'">Get Started</button></div>
+      <div class="plan hot"><h3>Pro Coach</h3><div class="p">$29<span style="font-size:14px;color:var(--muted)">/mo</span></div><div style="color:var(--muted);font-size:13.5px;">Adaptive plans, macro goals, progress analytics &amp; chat.</div><button class="cta" onclick="this.textContent='Trial Activated ✓'">Start 14-Day Trial</button></div>
+      <div class="plan"><h3>1-on-1 Elite</h3><div class="p">$99<span style="font-size:14px;color:var(--muted)">/mo</span></div><div style="color:var(--muted);font-size:13.5px;">Dedicated coach, form checks, custom nutrition protocols.</div><button class="cta" onclick="this.textContent='Request Sent ✓'">Apply Now</button></div>
+    </div>
+    <div class="calc" id="calc">
+      <div><label style="font-size:12px;color:var(--muted)">Weight (kg)</label><input id="w" type="number" value="76" /></div>
+      <div><label style="font-size:12px;color:var(--muted)">Activity</label><select id="act"><option value="1.375">Light (1–3x/wk)</option><option value="1.55" selected>Moderate (3–5x/wk)</option><option value="1.725">High (6–7x/wk)</option></select></div>
+      <div><div style="font-size:12px;color:var(--muted)">Daily Target</div><div id="kcal" style="font-size:28px;font-weight:900;color:var(--lime)">2,640 kcal</div></div>
+      <button class="cta" onclick="calcKcal()">Recalculate</button>
+    </div>
+  </section>
+<script>
+let goal = 84, streak = 14;
+function bumpGoal(){ goal = Math.min(100, goal + 10); if(goal===100) streak++; goalVal.textContent = goal+"%"; goalBar.style.width = goal+"%"; streakVal.textContent = streak+"d"; }
+function calcKcal(){ const val = Math.round(Number(w.value)*22.4*Number(act.value)); kcal.textContent = val.toLocaleString() + " kcal"; }
+</script>
+</body>
+</html>
+
