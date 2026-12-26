@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8" />
@@ -88,6 +88,14 @@
   .ctitle { font-size: 17.5px; font-weight: 800; color: #fff; line-height: 1.25; }
   .cdesc { font-size: 13.5px; color: var(--muted); flex: 1; }
   .ctags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px; }
+  .demo-link {
+    margin-top: 10px; display: inline-flex; align-items: center; justify-content: center;
+    padding: 9px 14px; border-radius: 10px; font-size: 13px; font-weight: 700;
+    text-decoration: none; color: #041e18;
+    background: linear-gradient(135deg, var(--accent), #22d3ee);
+    transition: filter 0.18s ease;
+  }
+  .demo-link:hover { filter: brightness(1.08); }
   .ctag {
     font-size: 11px; font-weight: 600; padding: 3px 8px; border-radius: 6px;
     background: var(--surface-2); color: #cbd5e1; border: 1px solid rgba(255,255,255,0.06);
@@ -162,22 +170,22 @@
 
 <script>
 const projects = [
-  { img: "assets/01_medcontrol.jpg", cat: "dashboard", label: "Dashboard · Healthcare", title: "MedControl — Equipment Monitoring Dashboard", desc: "Real-time hospital equipment tracking, KPI cards, utilization charts, maintenance scheduling, and critical status alerts.", tags: ["React", "TypeScript", "REST API", "PostgreSQL"] },
-  { img: "assets/02_meridian.jpg", cat: "web", label: "Landing Page · EdTech", title: "Meridian Trading Academy", desc: "High-converting educational landing page focused on market structure, risk management, discipline, and onboarding forms.", tags: ["HTML5", "CSS3", "JavaScript", "Responsive UI"] },
-  { img: "assets/03_nexaflow.jpg", cat: "dashboard", label: "Dashboard · B2B SaaS", title: "NexaFlow — Revenue Analytics Platform", desc: "Dark-mode SaaS metrics dashboard tracking MRR, active users, net churn, conversion funnels, and subscription billing.", tags: ["React", "TypeScript", "PostgreSQL", "Charts"] },
-  { img: "assets/04_veloce.jpg", cat: "web", label: "Website · Automotive", title: "Veloce — Luxury Car Rental Platform", desc: "Editorial obsidian-and-gold booking website featuring fleet showcase, location selector, and frosted glass reservation bar.", tags: ["Next.js", "TypeScript", "UI/UX", "SSR"] },
-  { img: "assets/05_aether.jpg", cat: "web", label: "Portfolio · Architecture", title: "Aether Studio — Architectural Portfolio", desc: "Minimalist Swiss-grid website with sunlit interior showcases, editorial typography, and indexed project navigation.", tags: ["HTML5", "CSS3", "JavaScript", "Animations"] },
-  { img: "assets/06_kora.jpg", cat: "web", label: "E-Commerce · Retail", title: "Kora Roastery — Specialty Coffee Store", desc: "Modern online storefront with subscriptions, single-origin product cards, instant cart flow, and warm editorial palette.", tags: ["React", "Next.js", "Stripe", "E-Commerce"] },
-  { img: "assets/07_voltgrid.jpg", cat: "dashboard", label: "Web App · CleanTech", title: "VoltGrid — EV Charging Map & Network", desc: "Interactive city station map with live charger availability, power filters (150kW), pricing, and active session status.", tags: ["React", "Maps API", "WebSockets", "TypeScript"] },
-  { img: "assets/08_pulsefit.jpg", cat: "web", label: "Web App · Fitness", title: "PulseFit — Coaching & Wellness Platform", desc: "Dynamic fitness coaching landing page with daily goal widgets, streak tracking, training programs, and conversion CTAs.", tags: ["Next.js", "Tailwind", "TypeScript", "Responsive"] },
-  { img: "assets/09_novaestate.jpg", cat: "web", label: "Portal · Real Estate", title: "NovaEstate — Luxury Property Portal", desc: "Property discovery platform with location/type/price search filters, clean villa cards, and high-trust editorial layout.", tags: ["React", "PostgreSQL", "REST API", "Filters"] },
-  { img: "assets/10_chronos_ai.jpg", cat: "ai", label: "AI Platform · Workflows", title: "Chronos AI — Agentic Workflow Studio", desc: "Visual node-based automation interface chaining webhook triggers, LLM agents, conditional filters, and Slack notifications.", tags: ["Python", "FastAPI", "LLM API", "React"] },
-  { img: "assets/11_finpulse_android.png", cat: "android", label: "Android · FinTech", title: "FinPulse — Personal Banking Android App", desc: "Material 3 Android app showcase featuring balance overview, spending donut analytics, virtual cards, and instant transfers.", tags: ["Kotlin", "Jetpack Compose", "Material 3", "REST API"] },
-  { img: "assets/12_nordicmart_android.png", cat: "android", label: "Android · Delivery", title: "NordicMart — Express Delivery Android App", desc: "Cross-platform quick-commerce app with category feed, product details, cart checkout, and live courier map tracking.", tags: ["Flutter", "Android", "Maps", "Push Alerts"] },
-  { img: "assets/13_parseflow_desktop.png", cat: "auto", label: "Automation · Scraping", title: "ParseFlow Pro — Price Monitor & Scraper", desc: "Desktop/web scraping suite with async Playwright workers, proxy rotation pool, price delta alerts, and XLSX/JSON/SQL export.", tags: ["Python", "Playwright", "SQLite", "Proxies"] },
-  { img: "assets/14_botforge_telegram.png", cat: "auto", label: "Automation · Bots", title: "BotForge AI — Telegram Bots & Mini Apps", desc: "Multi-bot control studio with aiogram 3 webhook pipelines, inline keyboards, CRM sync, Stripe/YooKassa payments, and analytics.", tags: ["Python", "aiogram 3", "FastAPI", "Redis"] },
-  { img: "assets/15_ragdocs_ai.png", cat: "ai", label: "AI · RAG Knowledge Base", title: "RAGDocs AI — Enterprise Knowledge Search", desc: "Hybrid semantic search over PDF, Markdown, CSV, and Notion with inline source citations, streaming SSE, and cost telemetry.", tags: ["Python", "FastAPI", "pgvector", "Docker"] },
-  { img: "assets/16_paysync_api.png", cat: "ai", label: "Backend · API & Billing", title: "PaySync — SaaS REST API & Webhook Hub", desc: "Multi-tenant billing gateway with HMAC-verified Stripe webhooks, idempotency keys, retry queues, OpenAPI 3.1, and latency tracking.", tags: ["Node.js", "PostgreSQL", "Stripe", "Docker"] }
+  { img: "assets/01_medcontrol.jpg", demo: "demos/medcontrol.html", cat: "dashboard", label: "Dashboard · Healthcare", title: "MedControl — Equipment Monitoring Dashboard", desc: "Real-time hospital equipment tracking, KPI cards, utilization charts, maintenance scheduling, and critical status alerts.", tags: ["React", "TypeScript", "REST API", "PostgreSQL"] },
+  { img: "assets/02_meridian.jpg", demo: "demos/meridian.html", cat: "web", label: "Landing Page · EdTech", title: "Meridian Trading Academy", desc: "High-converting educational landing page focused on market structure, risk management, discipline, and onboarding forms.", tags: ["HTML5", "CSS3", "JavaScript", "Responsive UI"] },
+  { img: "assets/03_nexaflow.jpg", demo: "demos/nexaflow.html", cat: "dashboard", label: "Dashboard · B2B SaaS", title: "NexaFlow — Revenue Analytics Platform", desc: "Dark-mode SaaS metrics dashboard tracking MRR, active users, net churn, conversion funnels, and subscription billing.", tags: ["React", "TypeScript", "PostgreSQL", "Charts"] },
+  { img: "assets/04_veloce.jpg", demo: "demos/veloce.html", cat: "web", label: "Website · Automotive", title: "Veloce — Luxury Car Rental Platform", desc: "Editorial obsidian-and-gold booking website featuring fleet showcase, location selector, and frosted glass reservation bar.", tags: ["Next.js", "TypeScript", "UI/UX", "SSR"] },
+  { img: "assets/05_aether.jpg", demo: "demos/aether.html", cat: "web", label: "Portfolio · Architecture", title: "Aether Studio — Architectural Portfolio", desc: "Minimalist Swiss-grid website with sunlit interior showcases, editorial typography, and indexed project navigation.", tags: ["HTML5", "CSS3", "JavaScript", "Animations"] },
+  { img: "assets/06_kora.jpg", demo: "demos/kora.html", cat: "web", label: "E-Commerce · Retail", title: "Kora Roastery — Specialty Coffee Store", desc: "Modern online storefront with subscriptions, single-origin product cards, instant cart flow, and warm editorial palette.", tags: ["React", "Next.js", "Stripe", "E-Commerce"] },
+  { img: "assets/07_voltgrid.jpg", demo: "demos/voltgrid.html", cat: "dashboard", label: "Web App · CleanTech", title: "VoltGrid — EV Charging Map & Network", desc: "Interactive city station map with live charger availability, power filters (150kW), pricing, and active session status.", tags: ["React", "Maps API", "WebSockets", "TypeScript"] },
+  { img: "assets/08_pulsefit.jpg", demo: "demos/pulsefit.html", cat: "web", label: "Web App · Fitness", title: "PulseFit — Coaching & Wellness Platform", desc: "Dynamic fitness coaching landing page with daily goal widgets, streak tracking, training programs, and conversion CTAs.", tags: ["Next.js", "Tailwind", "TypeScript", "Responsive"] },
+  { img: "assets/09_novaestate.jpg", demo: "demos/novaestate.html", cat: "web", label: "Portal · Real Estate", title: "NovaEstate — Luxury Property Portal", desc: "Property discovery platform with location/type/price search filters, clean villa cards, and high-trust editorial layout.", tags: ["React", "PostgreSQL", "REST API", "Filters"] },
+  { img: "assets/10_chronos_ai.jpg", demo: "demos/chronos_ai.html", cat: "ai", label: "AI Platform · Workflows", title: "Chronos AI — Agentic Workflow Studio", desc: "Visual node-based automation interface chaining webhook triggers, LLM agents, conditional filters, and Slack notifications.", tags: ["Python", "FastAPI", "LLM API", "React"] },
+  { img: "assets/11_finpulse_android.png", demo: "demos/finpulse_android.html", cat: "android", label: "Android · FinTech", title: "FinPulse — Personal Banking Android App", desc: "Material 3 Android app showcase featuring balance overview, spending donut analytics, virtual cards, and instant transfers.", tags: ["Kotlin", "Jetpack Compose", "Material 3", "REST API"] },
+  { img: "assets/12_nordicmart_android.png", demo: "demos/nordicmart_android.html", cat: "android", label: "Android · Delivery", title: "NordicMart — Express Delivery Android App", desc: "Cross-platform quick-commerce app with category feed, product details, cart checkout, and live courier map tracking.", tags: ["Flutter", "Android", "Maps", "Push Alerts"] },
+  { img: "assets/13_parseflow_desktop.png", demo: "demos/parseflow_desktop.html", cat: "auto", label: "Automation · Scraping", title: "ParseFlow Pro — Price Monitor & Scraper", desc: "Desktop/web scraping suite with async Playwright workers, proxy rotation pool, price delta alerts, and XLSX/JSON/SQL export.", tags: ["Python", "Playwright", "SQLite", "Proxies"] },
+  { img: "assets/14_botforge_telegram.png", demo: "demos/botforge_telegram.html", cat: "auto", label: "Automation · Bots", title: "BotForge AI — Telegram Bots & Mini Apps", desc: "Multi-bot control studio with aiogram 3 webhook pipelines, inline keyboards, CRM sync, Stripe/YooKassa payments, and analytics.", tags: ["Python", "aiogram 3", "FastAPI", "Redis"] },
+  { img: "assets/15_ragdocs_ai.png", demo: "demos/ragdocs_ai.html", cat: "ai", label: "AI · RAG Knowledge Base", title: "RAGDocs AI — Enterprise Knowledge Search", desc: "Hybrid semantic search over PDF, Markdown, CSV, and Notion with inline source citations, streaming SSE, and cost telemetry.", tags: ["Python", "FastAPI", "pgvector", "Docker"] },
+  { img: "assets/16_paysync_api.png", demo: "demos/paysync_api.html", cat: "ai", label: "Backend · API & Billing", title: "PaySync — SaaS REST API & Webhook Hub", desc: "Multi-tenant billing gateway with HMAC-verified Stripe webhooks, idempotency keys, retry queues, OpenAPI 3.1, and latency tracking.", tags: ["Node.js", "PostgreSQL", "Stripe", "Docker"] }
 ];
 
 const grid = document.getElementById("grid");
@@ -200,6 +208,7 @@ function render(filter = "all") {
           <h3 class="ctitle">${p.title}</h3>
           <p class="cdesc">${p.desc}</p>
           <div class="ctags">${p.tags.map(t => `<span class="ctag">${t}</span>`).join("")}</div>
+          <a class="demo-link" href="${p.demo}" onclick="event.stopPropagation()">Open Live Demo →</a>
         </div>
       `;
       card.onclick = () => {
@@ -228,3 +237,4 @@ render("all");
 </script>
 </body>
 </html>
+
