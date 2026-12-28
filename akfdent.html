@@ -2,246 +2,342 @@
 <html lang="ru">
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>АКФ-Дент — Семейная стоматология у м. Беляево (концепт сайта)</title>
+<title>АКФ-Дент — Современная семейная стоматология у м. Беляево</title>
 <style>
 :root{
-  --bg:#FAF9F7;--card:#FFFFFF;--navy:#163A5F;--navy2:#1F4E7D;--sage:#E8F2F0;
-  --gold:#C59B5F;--ink:#13202E;--muted:#5B6773;--border:#E2E6EA;
+  --bg:#F6F6F3;--card:#FFFFFF;--ink:#12151A;--muted:#5E6670;--border:#E4E6E2;
+  --teal:#0E4A47;--teal2:#156460;--sage:#E6EFEA;--sand:#EAE3D6;
 }
 *{box-sizing:border-box;margin:0;padding:0}
-body{font-family:'Inter',system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5}
-.topnote{background:var(--navy);color:#F1F5F9;font-size:12px;padding:8px 16px;text-align:center}
-.topnote b{color:#E8C997}
-.wrap{max-width:1200px;margin:0 auto;padding:0 24px 80px}
-header{display:flex;justify-content:space-between;align-items:center;min-height:80px;border-bottom:1px solid var(--border);gap:16px;flex-wrap:wrap;padding:12px 0}
-.logo{display:flex;align-items:center;gap:12px}
-.mark{width:42px;height:42px;border-radius:12px;background:var(--navy);color:#E8C997;display:grid;place-items:center;font-family:Georgia,serif;font-weight:700;font-size:18px}
-.logo strong{display:block;font-family:Georgia,serif;font-size:21px;color:var(--navy);letter-spacing:-.02em}
-.logo span{font-size:11px;color:var(--muted)}
-nav{display:flex;gap:18px;font-size:13px;font-weight:600;flex-wrap:wrap}
-nav a{color:var(--muted);text-decoration:none}
-nav a:hover{color:var(--navy)}
-.hdr-right{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
-.phone{text-align:right;font-size:14px;font-weight:800;color:var(--navy);text-decoration:none;display:block}
-.phone small{display:block;font-size:11px;font-weight:500;color:var(--muted)}
-.btn{background:var(--navy);color:#fff;border:none;border-radius:999px;padding:12px 22px;font-size:13px;font-weight:700;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:6px;transition:.15s}
-.btn:hover{background:var(--navy2);transform:translateY(-1px)}
-.btn.gold{background:var(--gold);color:#13202E}
-.btn.ghost{background:#fff;color:var(--navy);border:1px solid var(--border)}
+body{font-family:'Inter',system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--ink);line-height:1.45;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1280px;margin:0 auto;padding:0 24px 80px}
 
-.hero{display:grid;grid-template-columns:1.05fr .95fr;gap:34px;align-items:center;padding:34px 0 38px}
-@media(max-width:860px){.hero{grid-template-columns:1fr}}
-.metro{display:inline-flex;align-items:center;gap:8px;padding:6px 13px;border-radius:999px;background:var(--sage);color:var(--navy);font-size:12px;font-weight:700;margin-bottom:16px}
-.metro i{width:9px;height:9px;border-radius:50%;background:#EA580C;display:inline-block}
-h1{font-family:Georgia,serif;font-size:clamp(32px,4.2vw,50px);line-height:1.08;color:var(--ink);letter-spacing:-.02em;margin-bottom:14px}
-h2{font-family:Georgia,serif;font-size:clamp(24px,3vw,34px);color:var(--navy);letter-spacing:-.02em;margin-bottom:8px}
-.lead{font-size:15px;color:var(--muted);line-height:1.6;margin-bottom:22px}
-.hero img{width:100%;aspect-ratio:16/11;object-fit:cover;border-radius:26px;box-shadow:0 20px 44px rgba(22,58,95,.14)}
+/* Floating glass header */
+.hdr{position:sticky;top:12px;z-index:40;max-width:1280px;margin:12px auto 0;padding:0 24px}
+.hdr-in{background:rgba(255,255,255,.88);backdrop-filter:blur(14px);border:1px solid var(--border);border-radius:999px;padding:10px 14px 10px 20px;display:flex;align-items:center;justify-content:space-between;gap:14px;box-shadow:0 8px 30px rgba(18,21,26,.06);flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink)}
+.logo-dot{width:34px;height:34px;border-radius:50%;background:var(--teal);color:#fff;display:grid;place-items:center;font-weight:800;font-size:12px;letter-spacing:.03em}
+.brand strong{font-size:15px;letter-spacing:-.02em;display:block}
+.brand small{font-size:11px;color:var(--muted);display:block;line-height:1}
+nav{display:flex;gap:6px;flex-wrap:wrap}
+@media(max-width:860px){nav{display:none}}
+nav a{text-decoration:none;color:var(--muted);font-size:13px;font-weight:600;padding:8px 14px;border-radius:999px;transition:.15s}
+nav a:hover{background:var(--bg);color:var(--ink)}
+.hdr-r{display:flex;align-items:center;gap:12px}
+.tel{font-size:13px;font-weight:700;color:var(--ink);text-decoration:none;white-space:nowrap}
+.pill-btn{border:none;border-radius:999px;padding:11px 20px;font-size:13px;font-weight:700;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:7px;transition:.16s;white-space:nowrap}
+.pill-btn.primary{background:var(--teal);color:#fff}
+.pill-btn.primary:hover{background:var(--teal2);transform:translateY(-1px)}
+.pill-btn.dark{background:var(--ink);color:#fff}
+.pill-btn.ghost{background:#fff;color:var(--ink);border:1px solid var(--border)}
+.pill-btn.sage{background:var(--sage);color:var(--teal)}
 
-.trust{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:50px}
-@media(max-width:780px){.trust{grid-template-columns:repeat(2,1fr)}}
-.tcard{background:#fff;border:1px solid var(--border);border-radius:18px;padding:20px}
-.tcard strong{display:block;font-family:Georgia,serif;font-size:28px;color:var(--navy)}
-.tcard span{font-size:12px;color:var(--muted)}
+/* Modern Bento Hero */
+.hero{display:grid;grid-template-columns:1.08fr .92fr;gap:18px;margin:20px 0 18px}
+@media(max-width:960px){.hero{grid-template-columns:1fr}}
+.hero-left{background:var(--card);border:1px solid var(--border);border-radius:32px;padding:42px;display:flex;flex-direction:column;justify-content:space-between;gap:24px}
+@media(max-width:600px){.hero-left{padding:26px}}
+.tag-row{display:flex;gap:8px;flex-wrap:wrap}
+.chip{display:inline-flex;align-items:center;gap:7px;padding:6px 12px;border-radius:999px;background:var(--bg);border:1px solid var(--border);font-size:12px;font-weight:600;color:var(--ink)}
+.chip.green{background:var(--sage);color:var(--teal);border-color:transparent}
+.chip i{width:8px;height:8px;border-radius:50%;background:#EA580C;display:inline-block}
+h1{font-size:clamp(34px,4.5vw,56px);line-height:1.02;letter-spacing:-.04em;font-weight:600;margin:14px 0}
+.lead{font-size:16px;color:var(--muted);line-height:1.55;max-width:520px}
+.hero-ctas{display:flex;gap:10px;flex-wrap:wrap}
+.hero-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;padding-top:20px;border-top:1px solid var(--border)}
+.hero-stats strong{display:block;font-size:24px;letter-spacing:-.03em;color:var(--teal)}
+.hero-stats span{font-size:12px;color:var(--muted)}
 
-.section{margin-bottom:54px}
-.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 18px}
-.tab{padding:9px 16px;border-radius:999px;border:1px solid var(--border);background:#fff;font-size:13px;font-weight:600;color:var(--muted);cursor:pointer;transition:.14s}
-.tab.active{background:var(--navy);color:#fff;border-color:var(--navy)}
-.svc-panel{display:grid;grid-template-columns:1.25fr .75fr;gap:22px;background:#fff;border:1px solid var(--border);border-radius:24px;padding:26px;align-items:start}
-@media(max-width:860px){.svc-panel{grid-template-columns:1fr}}
-.plist{width:100%;border-collapse:collapse;font-size:13px}
-.plist td{padding:12px 6px;border-bottom:1px solid var(--border)}
-.plist tr:last-child td{border-bottom:none}
-.plist td:last-child{text-align:right;font-weight:800;color:var(--navy);white-space:nowrap}
-.svc-side{background:var(--sage);border-radius:18px;padding:20px}
-.svc-side img{width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:12px;margin-bottom:12px}
+.hero-right{position:relative;border-radius:32px;overflow:hidden;min-height:460px;border:1px solid var(--border)}
+.hero-right img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.float-card{position:absolute;left:18px;right:18px;bottom:18px;background:rgba(255,255,255,.88);backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.65);border-radius:22px;padding:16px 18px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.float-card strong{font-size:14px;display:block}
+.float-card small{font-size:12px;color:var(--muted)}
 
-.calc-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:22px;align-items:start}
-@media(max-width:860px){.calc-grid{grid-template-columns:1fr}}
-.card{background:#fff;border:1px solid var(--border);border-radius:24px;padding:26px}
-.opts{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:8px 0 16px}
-@media(max-width:560px){.opts{grid-template-columns:1fr}}
-.opt{padding:11px 10px;border-radius:12px;border:1px solid var(--border);background:var(--bg);color:var(--ink);font-size:12px;font-weight:600;cursor:pointer;text-align:left}
-.opt small{display:block;font-weight:400;color:var(--muted);font-size:11px}
-.opt.active{background:var(--navy);color:#fff;border-color:var(--navy)}
-.opt.active small{color:#CBD5E1}
-.sum-box{background:var(--navy);color:#fff;border-radius:22px;padding:26px}
-.sum-box small{color:#CBD5E1;font-size:12px}
-.sum-tot{font-family:Georgia,serif;font-size:38px;color:#E8C997;margin:6px 0}
+/* Section headings */
+.sec{margin-top:58px}
+.sec-head{display:flex;justify-content:space-between;align-items:end;gap:14px;flex-wrap:wrap;margin-bottom:22px}
+h2{font-size:clamp(26px,3.2vw,40px);letter-spacing:-.035em;font-weight:600;line-height:1.08}
+.sec-sub{font-size:14px;color:var(--muted);max-width:440px}
 
-.doc{display:grid;grid-template-columns:.9fr 1.1fr;gap:28px;background:#fff;border:1px solid var(--border);border-radius:26px;overflow:hidden;align-items:center}
-@media(max-width:860px){.doc{grid-template-columns:1fr}}
-.doc img{width:100%;height:100%;min-height:300px;object-fit:cover;display:block}
-.doc-in{padding:30px}
+/* Bento Services Grid */
+.svc-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+@media(max-width:920px){.svc-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:580px){.svc-grid{grid-template-columns:1fr}}
+.scard{background:var(--card);border:1px solid var(--border);border-radius:26px;padding:24px;display:flex;flex-direction:column;justify-content:space-between;gap:18px;cursor:pointer;transition:.18s}
+.scard:hover{border-color:var(--teal);transform:translateY(-2px);box-shadow:0 14px 30px rgba(14,74,71,.08)}
+.scard.featured{background:var(--teal);color:#fff;border-color:var(--teal)}
+.scard .num{font-size:11px;font-weight:700;opacity:.6;letter-spacing:.06em}
+.scard h3{font-size:21px;letter-spacing:-.025em;margin:8px 0 6px}
+.scard p{font-size:13px;color:var(--muted);line-height:1.45}
+.scard.featured p{color:rgba(255,255,255,.82)}
+.scard-foot{display:flex;justify-content:space-between;align-items:center;padding-top:14px;border-top:1px solid var(--border)}
+.scard.featured .scard-foot{border-top-color:rgba(255,255,255,.18)}
+.scard-foot b{font-size:15px}
+.scard-foot span{font-size:12px;font-weight:700;color:var(--teal)}
+.scard.featured .scard-foot span{color:#D8F3E5}
 
-.contacts{display:grid;grid-template-columns:1fr 1fr;gap:20px}
-@media(max-width:820px){.contacts{grid-template-columns:1fr}}
-.cbox{background:#fff;border:1px solid var(--border);border-radius:22px;padding:26px}
-.cbox a{color:var(--navy);font-weight:700;text-decoration:none}
+/* Gallery + Approach */
+.bento-2{display:grid;grid-template-columns:1.15fr .85fr;gap:16px;align-items:stretch}
+@media(max-width:880px){.bento-2{grid-template-columns:1fr}}
+.img-card{border-radius:28px;overflow:hidden;border:1px solid var(--border);position:relative;min-height:320px;background:#fff}
+.img-card img{width:100%;height:100%;object-fit:cover;display:block}
+.steps{display:grid;gap:12px}
+.step{background:#fff;border:1px solid var(--border);border-radius:22px;padding:20px 22px;display:grid;grid-template-columns:46px 1fr;gap:14px;align-items:start}
+.step .snum{width:42px;height:42px;border-radius:14px;background:var(--sage);color:var(--teal);font-weight:800;font-size:14px;display:grid;place-items:center}
+.step strong{font-size:16px;display:block;margin-bottom:3px;letter-spacing:-.015em}
+.step p{font-size:13px;color:var(--muted)}
+
+/* Modern Calculator */
+.calc-wrap{display:grid;grid-template-columns:1.12fr .88fr;gap:16px;align-items:stretch}
+@media(max-width:900px){.calc-wrap{grid-template-columns:1fr}}
+.calc-box{background:#fff;border:1px solid var(--border);border-radius:28px;padding:28px}
+.clbl{font-size:12px;font-weight:700;color:var(--muted);margin:14px 0 8px;display:block}
+.clbl:first-child{margin-top:0}
+.copts{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+@media(max-width:560px){.copts{grid-template-columns:1fr 1fr}}
+.copt{border:1px solid var(--border);background:var(--bg);border-radius:14px;padding:12px 10px;text-align:left;cursor:pointer;font-size:13px;font-weight:600;color:var(--ink);transition:.14s}
+.copt small{display:block;font-size:11px;font-weight:500;color:var(--muted);margin-top:2px}
+.copt.active{background:var(--ink);color:#fff;border-color:var(--ink)}
+.copt.active small{color:#CBD5E1}
+.sum-card{background:var(--ink);color:#fff;border-radius:28px;padding:30px;display:flex;flex-direction:column;justify-content:space-between;gap:18px}
+.sum-big{font-size:clamp(34px,4vw,48px);font-weight:700;letter-spacing:-.04em;color:#FFFFFF;margin:6px 0}
+.sum-meta{font-size:13px;color:#9CA3AF}
+.sum-perk{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.1);border-radius:16px;padding:14px;font-size:13px;color:#E5E7EB;display:grid;gap:6px}
+
+/* Doctor card */
+.doc-bento{display:grid;grid-template-columns:.85fr 1.15fr;background:#fff;border:1px solid var(--border);border-radius:32px;overflow:hidden;align-items:center}
+@media(max-width:860px){.doc-bento{grid-template-columns:1fr}}
+.doc-bento img{width:100%;height:100%;min-height:330px;object-fit:cover;display:block}
+.doc-copy{padding:36px}
+.doc-copy blockquote{font-size:18px;line-height:1.5;letter-spacing:-.015em;margin:16px 0 22px;color:var(--ink)}
+
+/* Contacts */
+.contact-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:16px}
+@media(max-width:820px){.contact-grid{grid-template-columns:1fr}}
+.ccard{background:#fff;border:1px solid var(--border);border-radius:28px;padding:28px}
+.ccard.dark{background:var(--teal);color:#fff;border-color:var(--teal)}
+.tel-big{display:block;font-size:24px;font-weight:700;letter-spacing:-.03em;color:#fff;text-decoration:none;margin:6px 0}
+.tel-sm{display:inline-block;color:rgba(255,255,255,.85);text-decoration:none;font-size:14px;margin-right:16px;margin-top:4px}
+
+footer{margin-top:48px;padding-top:20px;border-top:1px solid var(--border);display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;font-size:12px;color:var(--muted)}
 
 /* Lead Modal */
-.lmodal-bg{position:fixed;inset:0;background:rgba(19,32,46,.6);backdrop-filter:blur(5px);display:none;place-items:center;padding:18px;z-index:100}
+.lmodal-bg{position:fixed;inset:0;background:rgba(18,21,26,.6);backdrop-filter:blur(6px);display:none;place-items:center;padding:18px;z-index:100}
 .lmodal-bg.open{display:grid}
-.lmodal{width:100%;max-width:480px;background:#fff;border:1px solid var(--border);border-radius:24px;padding:28px;position:relative;box-shadow:0 24px 60px rgba(19,32,46,.28)}
-.lmodal h3{font-family:Georgia,serif;font-size:24px;color:var(--navy);margin-bottom:6px}
-.lmodal .lsum{background:var(--sage);border-radius:12px;padding:11px 14px;font-size:12px;margin:12px 0 14px}
+.lmodal{width:100%;max-width:480px;background:#fff;border:1px solid var(--border);border-radius:28px;padding:30px;position:relative;box-shadow:0 28px 64px rgba(18,21,26,.28)}
+.lmodal h3{font-size:24px;letter-spacing:-.03em;margin-bottom:6px}
+.lsum{background:var(--sage);color:var(--teal);border-radius:14px;padding:11px 14px;font-size:12px;font-weight:600;margin:12px 0 16px}
 .lrow{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 @media(max-width:480px){.lrow{grid-template-columns:1fr}}
 .lmodal label{display:block;font-size:11px;font-weight:700;color:var(--muted);margin:0 0 4px}
-.lmodal input[type=text],.lmodal input[type=tel],.lmodal input[type=email],.lmodal select{width:100%;padding:11px 12px;border-radius:10px;border:1px solid var(--border);background:var(--bg);font-size:13px;margin-bottom:12px;outline:none}
-.lmodal input:focus,.lmodal select:focus{border-color:var(--navy);background:#fff}
+.lmodal input[type=text],.lmodal input[type=tel],.lmodal input[type=email]{width:100%;padding:12px 13px;border-radius:12px;border:1px solid var(--border);background:var(--bg);font-size:13px;margin-bottom:12px;outline:none}
+.lmodal input:focus{border-color:var(--teal);background:#fff}
 .lchk{display:flex;gap:8px;align-items:flex-start;font-size:11px;color:var(--muted);margin:2px 0 14px;font-weight:500}
-.lx{position:absolute;top:16px;right:16px;width:34px;height:34px;border-radius:50%;border:1px solid var(--border);background:#fff;font-size:18px;cursor:pointer}
+.lchk input{accent-color:var(--teal);margin-top:2px}
+.lx{position:absolute;top:18px;right:18px;width:36px;height:36px;border-radius:50%;border:1px solid var(--border);background:#fff;font-size:18px;cursor:pointer}
 .lok{display:none;text-align:center;padding:12px 0}
-footer{padding-top:26px;border-top:1px solid var(--border);display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;font-size:12px;color:var(--muted)}
 </style>
 </head>
 <body>
-<div class="topnote">Концепт нового сайта для стоматологической клиники <b>«АКФ-Дент»</b> (обновление старого http://akfdent.ru) · Москва, ул. Профсоюзная, 104 · м. Беляево</div>
-<div class="wrap">
-  <header>
-    <div class="logo">
-      <div class="mark">АД</div>
-      <div><strong>АКФ-Дент</strong><span>Семейная стоматология · с 2005 года</span></div>
-    </div>
+
+<div class="hdr">
+  <div class="hdr-in">
+    <a class="brand" href="#">
+      <div class="logo-dot">АД</div>
+      <div><strong>АКФ-Дент</strong><small>м. Беляево · с 2005 года</small></div>
+    </a>
     <nav>
-      <a href="#services">Услуги и цены</a>
+      <a href="#services">Услуги</a>
+      <a href="#approach">Подход</a>
       <a href="#calc">Калькулятор</a>
       <a href="#doctor">Главный врач</a>
       <a href="#contacts">Контакты</a>
     </nav>
-    <div class="hdr-right">
-      <a class="phone" href="tel:+74997934860">+7 (499) 793-48-60<small>ул. Профсоюзная, 104 · м. Беляево</small></a>
-      <button class="btn gold" onclick="openLead('Запись на приём')">Записаться</button>
+    <div class="hdr-r">
+      <a class="tel" href="tel:+74997934860">+7 (499) 793-48-60</a>
+      <button class="pill-btn primary" onclick="openLead('Онлайн-запись на приём')">Записаться →</button>
     </div>
-  </header>
-
-  <section class="hero">
-    <div>
-      <div class="metro"><i></i>м. Беляево — 2 минуты пешком (170 м) · вход со двора</div>
-      <h1>Более 20 лет заботимся о здоровье и красоте улыбок всей семьи</h1>
-      <p class="lead">Терапия и лечение каналов, эстетическая стоматология и технология ICON, имплантация Straumann, протезирование, исправление прикуса и бережная детская стоматология в Москве.</p>
-      <div style="display:flex;gap:10px;flex-wrap:wrap">
-        <button class="btn gold" onclick="openLead('Первичная консультация и осмотр')">Записаться на консультацию →</button>
-        <a class="btn ghost" href="#services">Посмотреть услуги</a>
-      </div>
-    </div>
-    <img src="https://krisgoodly-arch.github.io/portfolio-v2/assets/smile_pro.jpg" alt="Интерьер стоматологии АКФ-Дент">
-  </section>
-
-  <div class="trust">
-    <div class="tcard"><strong>20+ лет</strong><span>успешной работы в районе Беляево</span></div>
-    <div class="tcard"><strong>к.м.н.</strong><span>главный врач с научной степенью</span></div>
-    <div class="tcard"><strong>Straumann</strong><span>оригинальные швейцарские импланты</span></div>
-    <div class="tcard"><strong>0+</strong><span>приём для взрослых и детей</span></div>
   </div>
+</div>
 
-  <section class="section" id="services">
-    <h2>Направления и ориентиры цен</h2>
-    <p style="font-size:14px;color:var(--muted)">Выберите раздел, чтобы посмотреть услуги и записаться к профильному врачу.</p>
-    <div class="tabs" id="svcTabs">
-      <button class="tab active" data-t="ter">Терапия и ICON</button>
-      <button class="tab" data-t="imp">Имплантация Straumann</button>
-      <button class="tab" data-t="ort">Ортопедия</button>
-      <button class="tab" data-t="brc">Ортодонтия</button>
-      <button class="tab" data-t="kid">Детская стоматология</button>
-      <button class="tab" data-t="xray">Диагностика</button>
+<div class="wrap">
+  <!-- Bento Hero -->
+  <section class="hero">
+    <div class="hero-left">
+      <div>
+        <div class="tag-row">
+          <span class="chip"><i></i>м. Беляево · 2 мин пешком</span>
+          <span class="chip green">Концепт нового сайта akfdent.ru</span>
+        </div>
+        <h1>спокойная семейная стоматология в Москве</h1>
+        <p class="lead">Бережное лечение без боли и навязанных процедур. Работаем более 20 лет: терапия и ICON, имплантация Straumann, ортопедия, исправление прикуса и приём для детей.</p>
+      </div>
+      <div>
+        <div class="hero-ctas">
+          <button class="pill-btn primary" onclick="openLead('Первичная консультация и осмотр')">Записаться на осмотр →</button>
+          <a class="pill-btn ghost" href="#calc">Рассчитать стоимость</a>
+        </div>
+        <div class="hero-stats">
+          <div><strong>20+ лет</strong><span>работы на Профсоюзной</span></div>
+          <div><strong>к.м.н.</strong><span>главный врач клиники</span></div>
+          <div><strong>0+</strong><span>взрослые и дети</span></div>
+        </div>
+      </div>
     </div>
-    <div class="svc-panel">
-      <table class="plist" id="svcTbl"></table>
-      <div class="svc-side">
-        <img id="svcImg" src="https://krisgoodly-arch.github.io/portfolio-v2/assets/smile_pro_lab.jpg" alt="Оборудование АКФ-Дент">
-        <strong id="svcSideTitle" style="font-size:16px;color:var(--navy)">Безболезненное лечение и ICON</strong>
-        <p id="svcSideDesc" style="font-size:13px;color:var(--muted);margin:6px 0 14px">Лечение начального кариеса без бормашины по немецкой технологии ICON и сохранение зубов при сложной эндодонтии.</p>
-        <button class="btn" style="width:100%;justify-content:center" onclick="openLead(document.getElementById('svcSideTitle').textContent)">Записаться по направлению →</button>
+
+    <div class="hero-right">
+      <img src="https://krisgoodly-arch.github.io/portfolio-v2/assets/smile_pro.jpg" alt="Современный кабинет АКФ-Дент">
+      <div class="float-card">
+        <div><strong>Москва, Профсоюзная, 104</strong><small>2-й этаж · вход со двора · 170 м от метро</small></div>
+        <button class="pill-btn sage" onclick="openLead('Удобное окно на этой неделе')">Выбрать время</button>
       </div>
     </div>
   </section>
 
-  <section class="section" id="calc">
-    <h2>Быстрый расчёт стоимости лечения</h2>
-    <p style="font-size:14px;color:var(--muted);margin-bottom:16px">Узнайте примерный бюджет заранее — точную смету фиксируем на очном осмотре.</p>
-    <div class="calc-grid">
-      <div class="card">
-        <div style="font-size:12px;font-weight:700;color:var(--muted)">1. Выберите направление</div>
-        <div class="opts" id="cDir">
-          <button class="opt active" data-p="5800" data-n="Терапия / кариес">Лечение кариеса<small>от 5 800 ₽</small></button>
-          <button class="opt" data-p="6500" data-n="Лечение ICON">ICON без сверления<small>от 6 500 ₽</small></button>
-          <button class="opt" data-p="64000" data-n="Имплант Straumann">Имплант Straumann<small>от 64 000 ₽</small></button>
-          <button class="opt" data-p="26000" data-n="Коронка / цирконий">Циркониевая коронка<small>от 26 000 ₽</small></button>
-          <button class="opt" data-p="59000" data-n="Ортодонтия / брекеты">Исправление прикуса<small>от 59 000 ₽</small></button>
-          <button class="opt" data-p="4200" data-n="Детская гигиена / приём">Детский приём<small>от 4 200 ₽</small></button>
-        </div>
-
-        <div style="font-size:12px;font-weight:700;color:var(--muted)">2. Объём / количество единиц</div>
-        <div class="opts" id="cQty">
-          <button class="opt active" data-q="1">1 зуб / 1 этап<small>базовый объём</small></button>
-          <button class="opt" data-q="2">2 зуба / челюсть<small>скидка −5%</small></button>
-          <button class="opt" data-q="3">Комплекс (3+)<small>скидка −10%</small></button>
-        </div>
+  <!-- Bento Services -->
+  <section class="sec" id="services">
+    <div class="sec-head">
+      <h2>направления и цены</h2>
+      <p class="sec-sub">Нажмите на любую карточку, чтобы оставить заявку к профильному врачу клиники.</p>
+    </div>
+    <div class="svc-grid">
+      <div class="scard featured" onclick="openLead('Имплантация Straumann')">
+        <div><span class="num">01 / ХИРУРГИЯ</span><h3>Имплантация Straumann</h3><p>Оригинальные швейцарские импланты, бережное удаление и восстановление зубов с гарантией производителя.</p></div>
+        <div class="scard-foot"><b>от 64 000 ₽</b><span>Записаться →</span></div>
       </div>
-
-      <div class="sum-box">
-        <small>Предварительная оценка в «АКФ-Дент»</small>
-        <div class="sum-tot" id="cTot">5 800 ₽</div>
-        <div style="font-size:13px;color:#E2E8F0;margin-bottom:14px" id="cMeta">Терапия / кариес · 1 ед. · доступно оформление вычета 13%</div>
-        <div style="font-size:12px;color:#94A3B8;padding:12px;border-radius:12px;background:rgba(255,255,255,.08);margin-bottom:16px">
-          ✓ Налоговый вычет 13%: экономия <b style="color:#E8C997" id="cTax">~754 ₽</b><br>
-          ✓ Бесплатная запись на удобное время у м. Беляево
-        </div>
-        <button class="btn gold" style="width:100%;justify-content:center" onclick="openLead(document.getElementById('cMeta').textContent + ' — ' + document.getElementById('cTot').textContent)">Зафиксировать расчёт и записаться →</button>
+      <div class="scard" onclick="openLead('Терапия и технология ICON')">
+        <div><span class="num">02 / ТЕРАПИЯ</span><h3>Лечение кариеса и ICON</h3><p>Эстетические реставрации, эндодонтия каналов и лечение начального кариеса без бормашины.</p></div>
+        <div class="scard-foot"><b>от 5 800 ₽</b><span>Записаться →</span></div>
+      </div>
+      <div class="scard" onclick="openLead('Ортопедия и протезирование')">
+        <div><span class="num">03 / ОРТОПЕДИЯ</span><h3>Коронки и виниры</h3><p>Диоксид циркония, металлокерамика, виниры и комфортные съёмные конструкции.</p></div>
+        <div class="scard-foot"><b>от 14 000 ₽</b><span>Записаться →</span></div>
+      </div>
+      <div class="scard" onclick="openLead('Ортодонтия и исправление прикуса')">
+        <div><span class="num">04 / ОРТОДОНТИЯ</span><h3>Брекеты и прикус</h3><p>Современные брекет-системы и капы для взрослых и подростков с понятным планом сроков.</p></div>
+        <div class="scard-foot"><b>от 59 000 ₽</b><span>Записаться →</span></div>
+      </div>
+      <div class="scard" onclick="openLead('Детская стоматология')">
+        <div><span class="num">05 / ДЕТСКИЙ ПРИЁМ</span><h3>Детская стоматология</h3><p>Мягкая адаптация без страха, профилактика, герметизация фиссур и лечение молочных зубов.</p></div>
+        <div class="scard-foot"><b>от 4 200 ₽</b><span>Записаться →</span></div>
+      </div>
+      <div class="scard" onclick="openLead('Диагностика и рентген')">
+        <div><span class="num">06 / ДИАГНОСТИКА</span><h3>Цифровые снимки</h3><p>Прицельная рентгенография с минимальной нагрузкой и разбор плана лечения на экране.</p></div>
+        <div class="scard-foot"><b>от 700 ₽</b><span>Записаться →</span></div>
       </div>
     </div>
   </section>
 
-  <section class="section" id="doctor">
-    <div class="doc">
-      <img src="https://krisgoodly-arch.github.io/portfolio-v2/assets/smile_pro_doctor.png" alt="Консультация у главного врача АКФ-Дент">
-      <div class="doc-in">
-        <span style="display:inline-block;padding:5px 12px;border-radius:999px;background:var(--sage);color:var(--navy);font-size:11px;font-weight:700;margin-bottom:12px">Главный врач клиники</span>
-        <h2>Акаев Ибрагим Рамазанович</h2>
-        <div style="font-size:14px;color:var(--gold);font-weight:700;margin-bottom:12px">Кандидат медицинских наук</div>
-        <p style="font-size:14px;color:var(--muted);line-height:1.6;margin-bottom:18px">«Наша задача — не просто вылечить зуб, а сохранить его на долгие годы максимально бережно и без лишних процедур. Пациенты приходят к нам семьями уже более 20 лет, и это лучшая оценка нашей работы.»</p>
-        <button class="btn" onclick="openLead('Консультация у главного врача Акаева И.Р.')">Записаться на консультацию →</button>
+  <!-- Modern Visual + Approach -->
+  <section class="sec" id="approach">
+    <div class="sec-head">
+      <h2>как проходит визит</h2>
+      <p class="sec-sub">Прозрачный маршрут от первого осмотра до готовой улыбки — без скрытых доплат.</p>
+    </div>
+    <div class="bento-2">
+      <div class="img-card"><img src="https://krisgoodly-arch.github.io/portfolio-v2/assets/smile_pro_lab.jpg" alt="Цифровые коронки и импланты Straumann"></div>
+      <div class="steps">
+        <div class="step"><div class="snum">01</div><div><strong>Спокойный осмотр и снимок</strong><p>Знакомимся с задачей, делаем цифровой снимок и проверяем состояние каждого зуба без спешки.</p></div></div>
+        <div class="step"><div class="snum">02</div><div><strong>Честный план лечения</strong><p>Объясняем варианты простым языком, фиксируем понятный бюджет и этапы до старта процедур.</p></div></div>
+        <div class="step"><div class="snum">03</div><div><strong>Бережное лечение и контроль</strong><p>Современная анестезия, деликатные материалы, гарантия и поддержка администратора после приёма.</p></div></div>
       </div>
     </div>
   </section>
 
-  <section class="section" id="contacts">
-    <h2>Контакты и как добраться</h2>
-    <div class="contacts">
-      <div class="cbox">
-        <strong style="font-size:17px;color:var(--navy);display:block;margin-bottom:10px">Стоматологическая клиника «АКФ-Дент»</strong>
-        <p style="font-size:14px;margin-bottom:8px">📍 <b>Адрес:</b> Москва, ул. Профсоюзная, д. 104, 2-й этаж (вход со двора)</p>
-        <p style="font-size:14px;margin-bottom:8px">🚇 <b>Метро:</b> «Беляево» (~170 м, 2 мин пешком), «Коньково»</p>
-        <p style="font-size:14px;margin-bottom:8px">✉️ <b>Email:</b> <a href="mailto:akfdent@mail.ru">akfdent@mail.ru</a></p>
-        <p style="font-size:14px">🌐 <b>Текущий сайт:</b> <a href="http://akfdent.ru" target="_blank">akfdent.ru</a></p>
+  <!-- Interactive Calculator -->
+  <section class="sec" id="calc">
+    <div class="sec-head">
+      <h2>оценка стоимости онлайн</h2>
+      <p class="sec-sub">Выберите направление и объём — покажем ориентир цены и налогового вычета 13%.</p>
+    </div>
+    <div class="calc-wrap">
+      <div class="calc-box">
+        <span class="clbl">1. Направление</span>
+        <div class="copts" id="cDir">
+          <button class="copt active" data-p="5800" data-n="Лечение кариеса">Кариес<small>от 5 800 ₽</small></button>
+          <button class="copt" data-p="6500" data-n="Лечение ICON">ICON без боли<small>от 6 500 ₽</small></button>
+          <button class="copt" data-p="64000" data-n="Имплант Straumann">Straumann<small>от 64 000 ₽</small></button>
+          <button class="copt" data-p="26000" data-n="Коронка цирконий">Цирконий<small>от 26 000 ₽</small></button>
+          <button class="copt" data-p="59000" data-n="Брекет-система">Прикус<small>от 59 000 ₽</small></button>
+          <button class="copt" data-p="4200" data-n="Детская гигиена">Детский приём<small>от 4 200 ₽</small></button>
+        </div>
+        <span class="clbl">2. Объём</span>
+        <div class="copts" id="cQty">
+          <button class="copt active" data-q="1">1 единица<small>базовая цена</small></button>
+          <button class="copt" data-q="2">2 единицы<small>скидка −5%</small></button>
+          <button class="copt" data-q="3">Комплекс (3+)<small>скидка −10%</small></button>
+        </div>
       </div>
-      <div class="cbox">
-        <strong style="font-size:17px;color:var(--navy);display:block;margin-bottom:10px">Телефоны для записи</strong>
-        <p style="font-size:18px;margin-bottom:6px"><a href="tel:+74997934860">+7 (499) 793-48-60</a></p>
-        <p style="font-size:18px;margin-bottom:6px"><a href="tel:+74997934853">+7 (499) 793-48-53</a></p>
-        <p style="font-size:18px;margin-bottom:16px"><a href="tel:+79162917105">+7 (916) 291-71-05</a></p>
-        <button class="btn gold" onclick="openLead('Обратный звонок от администратора')">Заказать обратный звонок</button>
+
+      <div class="sum-card">
+        <div>
+          <div style="font-size:12px;color:#9CA3AF">Предварительный расчёт</div>
+          <div class="sum-big" id="cTot">5 800 ₽</div>
+          <div class="sum-meta" id="cMeta">Лечение кариеса · 1 ед.</div>
+        </div>
+        <div class="sum-perk">
+          <div>✓ Налоговый вычет 13%: экономия <b id="cTax">~754 ₽</b></div>
+          <div>✓ Точную смету фиксируем на очной консультации</div>
+          <div>✓ м. Беляево · ул. Профсоюзная, 104</div>
+        </div>
+        <button class="pill-btn primary" style="justify-content:center;width:100%" onclick="openLead(document.getElementById('cMeta').textContent + ' — ' + document.getElementById('cTot').textContent)">Зафиксировать расчёт →</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Chief Doctor -->
+  <section class="sec" id="doctor">
+    <div class="doc-bento">
+      <img src="https://krisgoodly-arch.github.io/portfolio-v2/assets/smile_pro_doctor.png" alt="Консультация у главного врача">
+      <div class="doc-copy">
+        <span class="chip green">Главный врач · к.м.н.</span>
+        <h2 style="margin-top:12px">Акаев Ибрагим Рамазанович</h2>
+        <blockquote>«Мы работаем так, чтобы к нам спокойно приводили детей и родителей. Сохраняем зубы надолго и не назначаем ничего лишнего.»</blockquote>
+        <button class="pill-btn dark" onclick="openLead('Консультация у главного врача Акаева И.Р.')">Записаться к главному врачу →</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contacts -->
+  <section class="sec" id="contacts">
+    <div class="contact-grid">
+      <div class="ccard">
+        <span class="chip"><i></i>м. Беляево · 170 м</span>
+        <h2 style="margin:14px 0 10px">как нас найти</h2>
+        <p style="font-size:15px;margin-bottom:8px"><b>Москва, Профсоюзная улица, д. 104</b>, 2-й этаж (вход со двора)</p>
+        <p style="font-size:14px;color:var(--muted);margin-bottom:14px">Пешком 2 минуты от метро «Беляево», также удобно от «Коньково».</p>
+        <div style="font-size:14px;display:flex;gap:16px;flex-wrap:wrap">
+          <span>Email: <a href="mailto:akfdent@mail.ru" style="color:var(--teal);font-weight:700;text-decoration:none">akfdent@mail.ru</a></span>
+          <span>Текущий сайт: <a href="http://akfdent.ru" target="_blank" style="color:var(--teal);font-weight:700;text-decoration:none">akfdent.ru</a></span>
+        </div>
+      </div>
+      <div class="ccard dark">
+        <div style="font-size:12px;color:#B7DCD0;font-weight:600">Запись и консультация</div>
+        <a class="tel-big" href="tel:+74997934860">+7 (499) 793-48-60</a>
+        <div>
+          <a class="tel-sm" href="tel:+74997934853">+7 (499) 793-48-53</a>
+          <a class="tel-sm" href="tel:+79162917105">+7 (916) 291-71-05</a>
+        </div>
+        <button class="pill-btn" style="background:#fff;color:var(--teal);margin-top:20px" onclick="openLead('Обратный звонок администратора')">Заказать обратный звонок →</button>
       </div>
     </div>
   </section>
 
   <footer>
-    <span>© 2026 Концепт-редизайн для стоматологии «АКФ-Дент» · Москва, Профсоюзная, 104</span>
-    <span>Демонстрационная версия сайта (с HTTPS, мобильной версией и формой записи)</span>
+    <span>© 2026 «АКФ-Дент» · концепт современного редизайна сайта</span>
+    <span>Москва, ул. Профсоюзная, 104 · м. Беляево</span>
   </footer>
 </div>
 
-<!-- On-page Lead Capture Modal -->
+<!-- Lead Capture Modal -->
 <div class="lmodal-bg" id="leadBg" onclick="if(event.target===this)closeLead()">
   <div class="lmodal" role="dialog" aria-modal="true">
     <button class="lx" onclick="closeLead()" aria-label="Закрыть">×</button>
     <div id="lfWrap">
       <h3>Запись в «АКФ-Дент»</h3>
-      <p style="font-size:13px;color:var(--muted)">Оставьте контакты — администратор перезвонит в течение 15 минут и подберёт удобное время.</p>
-      <div class="lsum" id="lSum">Первичная консультация</div>
+      <p style="font-size:13px;color:var(--muted)">Оставьте контакты — администратор свяжется в течение 15 минут и подберёт окно.</p>
+      <div class="lsum" id="lSum">Онлайн-запись на приём</div>
       <form onsubmit="sendLead(event)">
         <div class="lrow">
           <div><label>Имя *</label><input id="lfN" type="text" placeholder="Елена" required></div>
@@ -250,39 +346,20 @@ footer{padding-top:26px;border-top:1px solid var(--border);display:flex;justify-
         <label>Номер телефона *</label><input id="lfP" type="tel" placeholder="+7 (999) 000-00-00" required>
         <label>Email *</label><input id="lfE" type="email" placeholder="elena@mail.ru" required>
         <label class="lchk"><input type="checkbox" checked required> Согласен(на) на обработку персональных данных (152-ФЗ)</label>
-        <button class="btn gold" type="submit" style="width:100%;justify-content:center">Отправить заявку →</button>
+        <button class="pill-btn primary" type="submit" style="width:100%;justify-content:center">Отправить заявку →</button>
       </form>
     </div>
     <div class="lok" id="lfOk">
-      <div style="width:52px;height:52px;border-radius:50%;background:var(--sage);color:var(--navy);display:grid;place-items:center;margin:0 auto 8px;font-size:24px;font-weight:800">✓</div>
-      <h3 style="margin-bottom:6px">Заявка принята!</h3>
+      <div style="width:52px;height:52px;border-radius:50%;background:var(--sage);color:var(--teal);display:grid;place-items:center;margin:0 auto 10px;font-size:24px;font-weight:800">✓</div>
+      <h3>Заявка принята!</h3>
       <p style="font-size:13px;color:var(--muted)" id="lfOkTxt"></p>
-      <button class="btn" style="margin-top:16px" onclick="closeLead()">Готово</button>
+      <button class="pill-btn primary" style="margin-top:16px" onclick="closeLead()">Готово</button>
     </div>
   </div>
 </div>
 
 <script>
-const data={
-  ter:{t:'Безболезненное лечение и ICON',d:'Лечение начального кариеса без бормашины по немецкой технологии ICON и сохранение зубов при сложной эндодонтии.',img:'https://krisgoodly-arch.github.io/portfolio-v2/assets/smile_pro_lab.jpg',rows:[['Консультация и план лечения','по запросу'],['Лечение кариеса (световая пломба)','от 5 800 ₽'],['Лечение начального кариеса ICON','от 6 500 ₽'],['Эндодонтия (лечение каналов)','от 7 200 ₽'],['Профессиональное отбеливание','от 18 000 ₽']]},
-  imp:{t:'Имплантация Straumann (Швейцария)',d:'Оригинальные швейцарские импланты с высокой приживаемостью и пожизненной гарантией производителя.',img:'https://krisgoodly-arch.github.io/portfolio-v2/assets/smile_pro_lab.jpg',rows:[['Осмотр хирурга-имплантолога','по запросу'],['Установка импланта Straumann','от 64 000 ₽'],['Бережное удаление зуба','от 4 500 ₽'],['Удаление зуба мудрости','от 7 500 ₽']]},
-  ort:{t:'Ортопедия и протезирование',d:'Точная посадка коронок, виниров и несъёмных конструкций с естественной эстетикой эмали.',img:'https://krisgoodly-arch.github.io/portfolio-v2/assets/smile_pro.jpg',rows:[['Металлокерамическая коронка','от 14 000 ₽'],['Коронка из диоксида циркония','от 26 000 ₽'],['Керамический винир','от 32 000 ₽'],['Съёмное протезирование','от 38 000 ₽']]},
-  brc:{t:'Ортодонтия (исправление прикуса)',d:'Комфортное выравнивание зубного ряда для взрослых и подростков: брекет-системы и прозрачные капы.',img:'https://krisgoodly-arch.github.io/portfolio-v2/assets/smile_pro_doctor.png',rows:[['Диагностика у ортодонта','от 3 500 ₽'],['Металлическая брекет-система','от 59 000 ₽'],['Эстетические брекеты','от 78 000 ₽'],['Наблюдение и активация дуг','от 4 500 ₽']]},
-  kid:{t:'Бережная детская стоматология',d:'Спокойная адаптация ребёнка без страха и слёз, профилактика кариеса и лечение молочных зубов.',img:'https://krisgoodly-arch.github.io/portfolio-v2/assets/smile_pro_doctor.png',rows:[['Адаптационный приём ребёнка','от 2 500 ₽'],['Профгигиена и фторирование','от 4 200 ₽'],['Герметизация фиссур','от 3 200 ₽'],['Лечение молочного зуба','от 4 800 ₽']]},
-  xray:{t:'Рентгенография и диагностика',d:'Прицельные снимки на современном цифровом оборудовании с минимальной лучевой нагрузкой.',img:'https://krisgoodly-arch.github.io/portfolio-v2/assets/smile_pro.jpg',rows:[['Прицельный цифровой снимок','от 700 ₽'],['Комплексный осмотр с планом','по запросу']]}
-};
-function renderSvc(k){
-  const s=data[k];
-  document.getElementById('svcTbl').innerHTML=s.rows.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td></tr>`).join('');
-  document.getElementById('svcSideTitle').textContent=s.t;
-  document.getElementById('svcSideDesc').textContent=s.d;
-  document.getElementById('svcImg').src=s.img;
-}
-document.querySelectorAll('#svcTabs .tab').forEach(b=>b.onclick=()=>{
-  document.querySelectorAll('#svcTabs .tab').forEach(x=>x.classList.remove('active'));
-  b.classList.add('active'); renderSvc(b.dataset.t);
-});
-let cPrice=5800, cName='Терапия / кариес', cQty=1;
+let cPrice=5800, cName='Лечение кариеса', cQty=1;
 const fmt=n=>Math.round(n).toLocaleString('ru-RU')+' ₽';
 function updC(){
   const disc=cQty===3?0.10:cQty===2?0.05:0;
@@ -291,10 +368,10 @@ function updC(){
   document.getElementById('cMeta').textContent=`${cName} · ${cQty} ед.${disc?` (скидка −${disc*100}%)`:''}`;
   document.getElementById('cTax').textContent='~'+fmt(tot*0.13);
 }
-document.querySelectorAll('#cDir .opt').forEach(b=>b.onclick=()=>{document.querySelectorAll('#cDir .opt').forEach(x=>x.classList.remove('active'));b.classList.add('active');cPrice=+b.dataset.p;cName=b.dataset.n;updC();});
-document.querySelectorAll('#cQty .opt').forEach(b=>b.onclick=()=>{document.querySelectorAll('#cQty .opt').forEach(x=>x.classList.remove('active'));b.classList.add('active');cQty=+b.dataset.q;updC();});
+document.querySelectorAll('#cDir .copt').forEach(b=>b.onclick=()=>{document.querySelectorAll('#cDir .copt').forEach(x=>x.classList.remove('active'));b.classList.add('active');cPrice=+b.dataset.p;cName=b.dataset.n;updC();});
+document.querySelectorAll('#cQty .copt').forEach(b=>b.onclick=()=>{document.querySelectorAll('#cQty .copt').forEach(x=>x.classList.remove('active'));b.classList.add('active');cQty=+b.dataset.q;updC();});
 function openLead(topic){
-  document.getElementById('lSum').textContent='Тема: '+topic;
+  document.getElementById('lSum').textContent='Выбрано: '+topic;
   document.getElementById('lfWrap').style.display='block';
   document.getElementById('lfOk').style.display='none';
   document.getElementById('leadBg').classList.add('open');
@@ -304,12 +381,11 @@ function sendLead(e){
   e.preventDefault();
   const n=document.getElementById('lfN').value.trim(), l=document.getElementById('lfL').value.trim(), p=document.getElementById('lfP').value.trim(), em=document.getElementById('lfE').value.trim();
   document.getElementById('lfWrap').style.display='none';
-  document.getElementById('lfOkTxt').innerHTML=`Спасибо, <b>${n} ${l}</b>! Заявка в «АКФ-Дент» принята.<br>Администратор позвонит на <b>${p}</b> и продублирует детали на <b>${em}</b>.`;
+  document.getElementById('lfOkTxt').innerHTML=`Спасибо, <b>${n} ${l}</b>! Заявка в «АКФ-Дент» принята.<br>Позвоним на <b>${p}</b> и продублируем детали на <b>${em}</b>.`;
   document.getElementById('lfOk').style.display='block';
 }
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeLead();});
-renderSvc('ter'); updC();
+updC();
 </script>
 </body>
 </html>
-
